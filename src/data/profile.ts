@@ -3,13 +3,12 @@
 
 export const profile = {
   name: "Sanchit",
-  positioning: "Software engineer, full stack and AI engineering",
+  positioning: "Software Engineer, Full Stack and AI Engineering",
   email: "sanchit0496@gmail.com",
   siteUrl: "https://sanchit0496.github.io",
   githubUser: "sanchit0496",
   headline: "I build software for a living and teach it for the love of it.",
-  intro:
-    "I'm a software engineer with 7+ years of experience building web applications and backend systems. My work spans full-stack engineering, software architecture and artificial intelligence. Outside of engineering, I write about technology, contribute to open source and mentor developers.",
+  intro: "I'm a software engineer with 7+ years of experience in software development, architecture and Artificial Intelligence. Beyond building software, I share what I learn through technical writing, open-source contributions and mentorship."
 };
 
 export const links = {

@@ -1,3 +1,4 @@
+import { Contact } from "@/components/Contact";
 import { FeaturedGrid } from "@/components/FeaturedCard";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -306,68 +307,9 @@ export default function Home() {
             ))}
           </ul>
         </Section>
-
-        <section
-          id="contact"
-          aria-labelledby="contact-title"
-          className="border-t border-line bg-ink py-20 text-paper md:py-28"
-        >
-          <div className="mx-auto max-w-6xl px-5 md:px-8">
-            <h2
-              id="contact-title"
-              className="font-display text-[clamp(2.5rem,7vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.03em]"
-            >
-              Say hello.
-            </h2>
-            <p className="mt-6 max-w-[44rem] text-[1.1875rem] leading-[1.6] opacity-80">
-              {leads.contact}
-            </p>
-            <ul className="mt-10 grid gap-x-10 gap-y-8 lg:grid-cols-3">
-              {[
-                ["LinkedIn", "Follow and message me", links.linkedin],
-                ["Topmate", "Book a session", links.topmate],
-                ["Email", profile.email, `mailto:${profile.email}`],
-              ].map(([label, text, href]) => (
-                <li key={label}>
-                  <p className="opacity-70">{label}</p>
-                  <a
-                    href={href}
-                    rel="me noopener"
-                    className="mt-1 inline-block font-display text-xl font-semibold [overflow-wrap:anywhere] underline decoration-amber decoration-2 underline-offset-8 hover:decoration-4 sm:text-2xl"
-                  >
-                    {text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-lg">
-              {[
-                ["GitHub", links.github],
-                ["Medium", links.medium],
-                ["npm", links.npm],
-              ].map(([label, href]) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    rel="me noopener"
-                    className="underline decoration-1 underline-offset-4 hover:decoration-2"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
       </main>
 
-      <footer className="bg-ink pb-10 text-paper">
-        <div className="mx-auto max-w-6xl border-t border-paper/20 px-5 pt-6 text-sm opacity-70 md:px-8">
-          <p>
-            © {new Date().getFullYear()} {profile.name}
-          </p>
-        </div>
-      </footer>
+      <Contact />
     </>
   );
 }
