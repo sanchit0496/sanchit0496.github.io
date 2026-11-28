@@ -1,0 +1,522 @@
+// Everything the site displays lives in this file.
+// Edit here; no component needs to change when your numbers do.
+
+export const profile = {
+  name: "Sanchit",
+  positioning: "Software engineer, full stack and AI engineering",
+  email: "sanchit0496@gmail.com",
+  siteUrl: "https://sanchit0496.github.io",
+  githubUser: "sanchit0496",
+  headline: "I build software for a living and teach it for the love of it.",
+  intro:
+    "I'm a software engineer with 7+ years of experience building web applications and backend systems. My work spans full-stack engineering, software architecture and artificial intelligence. Outside of engineering, I write about technology, contribute to open source and mentor developers.",
+};
+
+export const links = {
+  github: "https://github.com/sanchit0496",
+  linkedin: "https://www.linkedin.com/in/sanchit0496/",
+  medium: "https://medium.com/@sanchit0496",
+  topmate: "https://topmate.io/sanchit496",
+  ebook: "https://topmate.io/sanchit496/1355781",
+  unacademy: "https://unacademy.com/user/sanchit496",
+  npm: "https://www.npmjs.com/package/metricboard",
+};
+
+// The four numbers under the hero. Each one jumps to its section.
+export const facts = [
+  { figure: "330+", label: "Mentorship sessions", href: "#mentorship" },
+  { figure: "4.9/5", label: "Mentorship rating", href: "#mentorship" },
+  { figure: "1M+", label: "Article views", href: "#writing" },
+  { figure: "1,300+", label: "GitHub stars", href: "#projects" },
+];
+
+// The paragraph that opens each section. Keep these to two or three lines.
+export const leads = {
+  projects:
+    "A collection of projects, tools and experiments across different areas of software engineering. Some explore new technologies, while others focus on solving practical problems or improving development workflows.",
+  writing:
+    "Technical articles and tutorials based on concepts I've explored and problems I've worked through. I mostly write about JavaScript, React, Node.js, system design and AI.",
+  mentorship:
+    "I work with developers at different stages of their careers on technical interviews, programming fundamentals and career decisions. My approach is practical guidance and a clear understanding of the engineering concepts underneath.",
+  skills:
+    "Technologies and tools I've worked with across projects and teams, covering the full application lifecycle: frontend interfaces, backend services, cloud infrastructure and AI-powered applications.",
+  work:
+    "My professional journey across software engineering teams, building applications and backend systems for different business domains.",
+  challenges:
+    "Hackathons, competitions and scholarship programmes I've taken part in, and how they went.",
+  contact:
+    "I'm always open to connecting with fellow engineers, discussing technical ideas, exploring opportunities and helping developers through mentorship. Feel free to reach out.",
+};
+
+/**
+ * Featured work: the three projects with the most engineering in them.
+ * `summary`, `flow` and `stack` show on the card. `problem`, `built`, `steps`,
+ * `decisions` and `fullStack` show in the panel that opens on Details.
+ */
+export const featured = [
+  {
+    repo: "engineering-intelligence-mcp",
+    name: "Engineering Intelligence MCP Server",
+    kind: "Model Context Protocol",
+    summary:
+      "An MCP server that gives AI clients read-only access to an Express.js app's commits, logs, API contracts and source code.",
+    problem:
+      "An AI assistant debugging a backend needs commits, logs and API contracts, and giving it raw file system access is the wrong way to provide them.",
+    built:
+      "An MCP server for Express.js applications that exposes that context as structured, read-only tools. Tested with the official MCP Inspector and Claude Desktop.",
+    flow: ["AI client", "MCP server", "Providers"],
+    steps: [
+      { name: "AI client", note: "Claude Desktop, MCP Inspector" },
+      { name: "MCP server", note: "STDIO transport" },
+      { name: "Tool registry", note: "dispatches tool requests" },
+      { name: "Providers", note: "Git, logs, Swagger, source" },
+      { name: "Express app", note: "read-only access" },
+    ],
+    decisions: [
+      "Each source of context is its own provider behind a tool registry, so new ones are easy to add.",
+      "Every tool is read-only, to avoid unintended changes.",
+      "Source access is sandboxed to the project directory.",
+    ],
+    stack: ["Node.js", "Express.js", "MCP SDK"],
+    fullStack: ["Node.js", "Express.js", "MCP SDK", "Swagger", "Winston", "MySQL"],
+  },
+  {
+    repo: "vectordb-rag",
+    name: "Enterprise Knowledge Retrieval Engine",
+    kind: "Retrieval-augmented generation",
+    summary:
+      "A RAG pipeline that runs entirely on one machine and answers only from your own documents, with citations.",
+    problem:
+      "Teams want to ask questions of their own code and documents, but can't send that material to a cloud API or trust an answer with no source.",
+    built:
+      "A RAG pipeline that runs entirely on one machine. It ingests code, YAML, Markdown, PDF, Word and PowerPoint files into Qdrant and answers only from what it retrieved, with citations.",
+    flow: ["Ingest", "Embed", "Retrieve", "Answer"],
+    steps: [
+      { name: "Manifest", note: "explicit list of files" },
+      { name: "Parse and chunk", note: "code, PDF, DOCX, PPTX" },
+      { name: "Embed", note: "nomic-embed-text on Ollama" },
+      { name: "Retrieve", note: "Qdrant, top-K cosine search" },
+      { name: "Answer", note: "llama3.1, with citations" },
+    ],
+    decisions: [
+      "Everything runs locally on Ollama, so no data leaves the machine and no API key is needed.",
+      "Ingestion follows an explicit manifest, which keeps the knowledge base predictable.",
+      "Retrieved context is wrapped in XML tags to resist prompt injection, and the model refuses when the answer isn't there.",
+    ],
+    stack: ["Node.js", "Ollama", "Qdrant", "Docker"],
+    fullStack: ["Node.js", "Ollama", "Qdrant", "nomic-embed-text", "llama3.1", "Docker"],
+  },
+  {
+    repo: "ai-multi-agent-documentation-writer",
+    name: "Multi-Agent Documentation Writer",
+    kind: "Agentic AI",
+    summary:
+      "A LangGraph workflow where specialised agents plan, write and review an article, and a supervisor decides whether it ships.",
+    problem:
+      "A single prompt produces a plausible technical article, but nothing checks it and nothing sends it back for another pass.",
+    built:
+      "A LangGraph workflow in which specialised agents plan, research, outline, write and review an article, and a supervisor decides whether it is revised or exported.",
+    flow: ["Plan", "Write", "Review", "Export"],
+    steps: [
+      { name: "Planner and researcher", note: "goal and facts" },
+      { name: "Outliner and writer", note: "the draft" },
+      { name: "Reviewer", note: "scores the draft" },
+      { name: "Supervisor", note: "revise or approve" },
+      { name: "SEO and exporter", note: "Markdown and metadata" },
+    ],
+    decisions: [
+      "Drafts that score below 85 go back to the writer, for at most three attempts.",
+      "Each agent has one responsibility, and they share typed state.",
+      "A supervisor, not the writer, decides when the article is done.",
+    ],
+    stack: ["Node.js", "LangGraph", "LangChain", "Gemini"],
+    fullStack: ["Node.js", "LangGraph", "LangChain", "Google Gemini", "Zod"],
+  },
+];
+
+/**
+ * More repositories. Star counts are fetched live in the browser; `stars` is
+ * the fallback shown until then (or if GitHub is unreachable).
+ */
+export const repos = [
+  {
+    repo: "reactjs-machine-coding-challenges",
+    name: "React JS Machine Coding Challenges",
+    stars: 768,
+    built: "41 React interview problems, each solved in its own folder, from nested comments to a virtualised list.",
+    tags: ["React", "JavaScript"],
+    extra: null,
+  },
+  {
+    repo: "vanilla-js-machine-coding-challenges",
+    name: "Vanilla JS Machine Coding Challenges",
+    stars: 219,
+    built: "35 problems solved without a framework: accordion, carousel, analog clock, custom dropdown and more.",
+    tags: ["JavaScript", "HTML", "CSS"],
+    extra: null,
+  },
+  {
+    repo: "nodejs_jwt_authentication",
+    name: "Node.js JWT Authentication",
+    stars: 22,
+    built: "A complete service with registration, login, access and refresh tokens, protected routes, validation, logging and Swagger docs.",
+    tags: ["Node.js", "JWT", "MySQL", "Swagger"],
+    extra: null,
+  },
+  {
+    repo: "metricboard",
+    name: "MetricBoard",
+    stars: null,
+    built: "Express middleware that records response time, payload size and status for every request and generates an HTML report with charts.",
+    tags: ["Node.js", "Express", "Chart.js"],
+    extra: { pill: "2,000+ npm downloads", href: "https://www.npmjs.com/package/metricboard" },
+  },
+];
+
+export const writing = {
+  // The two that started the repositories above.
+  featured: [
+    {
+      title: "React JS Machine Coding: 25+ Must-Do Questions with Solutions",
+      topic: "React",
+      href: "https://medium.com/@sanchit0496/react-js-machine-coding-25-must-do-questions-with-solutions-344f47dee15d",
+    },
+    {
+      title: "Machine Coding Vanilla JS: 35+ Must-Do Questions with Solutions",
+      topic: "JavaScript",
+      href: "https://medium.com/@sanchit0496/machine-coding-interview-questions-35-vanilla-js-questions-with-solutions-88ecc2cb9a77",
+    },
+  ],
+  topics: [
+    {
+      topic: "AI",
+      posts: [
+        {
+          title: "Building AI Agents with JavaScript and TypeScript",
+          href: "https://medium.com/@sanchit0496/building-ai-agents-with-javascript-and-typescript-349c68f2e024",
+          date: "Mar 2026",
+        },
+        {
+          title: "GPT-5 Features Explained: Smarter AI, Code Generation, Voice Mode & More",
+          href: "https://medium.com/swlh/gpt-5-features-explained-smarter-ai-code-generation-voice-mode-more-aaae58ecb341",
+          date: "Aug 2025",
+        },
+      ],
+    },
+    {
+      topic: "System design",
+      posts: [
+        {
+          title: "Distributed Databases in Modern System Design",
+          href: "https://blog.stackademic.com/distributed-databases-in-modern-system-design-221bc93728b1",
+          date: "Mar 2026",
+        },
+        {
+          title: "How Pub/Sub, Message Queues, and Kafka Work in Distributed Systems",
+          href: "https://blog.stackademic.com/how-pub-sub-message-queues-and-kafka-work-in-distributed-systems-a9b29384a29d",
+          date: "Mar 2026",
+        },
+        {
+          title: "What Are the Different Caching Strategies in System Design",
+          href: "https://blog.stackademic.com/what-are-the-different-caching-strategies-in-system-design-6710f235880e",
+          date: "Mar 2026",
+        },
+      ],
+    },
+    {
+      topic: "JavaScript, React and Node.js",
+      posts: [
+        {
+          title: "How To Build Accessible Web Applications in React and JavaScript",
+          href: "https://javascript.plainenglish.io/how-to-build-accessible-web-applications-in-react-and-javascript-ebc4d78628d9",
+          date: "Mar 2026",
+        },
+        {
+          title: "How To Get Started With DSA In JavaScript",
+          href: "https://medium.com/@sanchit0496/how-to-get-started-with-dsa-in-javascript-51eebe0d9687",
+          date: "Feb 2026",
+        },
+        {
+          title: "How to enable API Versioning in Node JS application",
+          href: "https://javascript.plainenglish.io/how-to-enable-api-versioning-in-node-js-application-eec2767267d2",
+          date: "Jul 2025",
+        },
+      ],
+    },
+    {
+      topic: "DevOps",
+      posts: [
+        {
+          title: "What Is SonarQube and Why Is It Essential for Code Quality",
+          href: "https://medium.com/@sanchit0496/what-is-sonarqube-and-why-is-it-essential-for-code-quality-f3f2fe2ef0c1",
+          date: "Jul 2025",
+        },
+        {
+          title: "What is Jenkins, and where is it used in the development workflow",
+          href: "https://medium.com/@sanchit0496/what-is-jenkins-and-where-is-it-used-in-the-development-workflow-5b09c9036d31",
+          date: "Jul 2025",
+        },
+      ],
+    },
+  ],
+};
+
+export const mentorship = {
+  stats: [
+    { figure: "330+", label: "sessions" },
+    { figure: "4.9/5", label: "from 51 ratings" },
+    { figure: "46", label: "written testimonials" },
+  ],
+  offers: [
+    {
+      name: "1:1 Mentorship",
+      detail: "Career direction, learning plans, or whatever is blocking you.",
+    },
+    {
+      name: "Mock Interviews",
+      detail: "A machine coding or frontend round, with feedback afterwards.",
+    },
+    {
+      name: "CV Reviews",
+      detail: "Written feedback on your CV within three days.",
+    },
+    {
+      name: "Technical Discussions",
+      detail: "React, Node.js, architecture, or getting started with RAG and agents.",
+    },
+  ],
+  // The slideshow shows every entry here, in this order.
+  // These are quoted as written on Topmate; only spacing has been tidied.
+  testimonials: [
+    {
+      quote:
+        "A very fruitful session, Sanchit has very deep knowledge of programming, has clear understanding of both development and architecture, which was evident from his session. He patiently listened to my queries and guided me on how I can be a better professional developer. I highly recommend Sanchit",
+      who: "Aditi Shrivastava",
+      context: "March 2023",
+    },
+    {
+      quote:
+        "Sanchit actually gave me valuable insights, his feedback was to the point and sharp. He pointed out things, which I would have never checked. I was skeptical at first, but I'm glad I took this session. It was genuinely worth it.",
+      who: "Topmate review",
+      context: "June 2025",
+    },
+    {
+      quote:
+        "We discussed about the different career paths that I could take currently as a mid level engineer, Sanchit gave his insights and also what helped him grow from a Frontend developer to an application architect. Now I would follow the path that we discussed and sync in couple of months.",
+      who: "Varun Kumar Tiwary",
+      context: "August 2025",
+    },
+    {
+      quote:
+        "The resume review by Sanchit Raj Sir was incredibly insightful. Their feedback was precise, actionable, and tailored to my goals. I appreciated their focus on enhancing my resume's technical and presentation aspects. Highly recommended for anyone looking to refine their resume for the tech industry.",
+      who: "Jitesh",
+      context: "CV review, September 2024",
+    },
+    {
+      quote:
+        "It was really nice talking to Sanchit. He reviewed my CV patiently and gave me many useful pointers on areas I can improve on. It was indeed an insightful session about job hunting. I highly recommend Sanchit.",
+      who: "Kirti Sharma",
+      context: "CV review, February 2023",
+    },
+    {
+      quote:
+        "It was a great session and experience with Sanchit. He was friendly and solved all the queries which was going in my mind since 2 months. He gave a clear picture on how to start with frontend and brush the concepts. Hope to have more session with Sanchit",
+      who: "Abhiranjan",
+      context: "February 2024",
+    },
+    {
+      quote:
+        "Sanchit has always been guiding me since start of my journey, his insights are good enough to be able to make your thought process more clear. He is a great mentor one could have.",
+      who: "Soumya Bhandarkar",
+      context: "August 2025",
+    },
+    {
+      quote:
+        "Very insightful session. If you have any questions about a JS and it's framework or library, he's the go-to person.",
+      who: "Nadeem Sayyad",
+      context: "September 2025",
+    },
+  ],
+};
+
+export const ebook = {
+  title: "Bravo React JS Machine Coding",
+  badge: "Best seller on Topmate",
+  description:
+    "A practical guide to React machine coding rounds. It works through 30 scenario-based problems modelled on real interviews, each with complete code and an explanation of the decisions behind it.",
+  inside: [
+    "30 scenario-based questions",
+    "Complete code on GitHub for every challenge",
+    "Step-by-step explanations and key takeaways",
+    "Notes on edge cases and optimisation",
+  ],
+  audience:
+    "React developers preparing for frontend interviews, and anyone who wants to get faster at building complete components from a blank file.",
+  // Check these against the ebook's contents page.
+  topics: [
+    "Kanban board with drag and drop",
+    "Nested comments",
+    "Virtualised list",
+    "Typeahead with debounce",
+    "Undo and redo",
+    "File explorer tree",
+    "OTP login",
+    "Shopping cart",
+    "Multi-step form",
+    "Pagination",
+    "useDebounce and useThrottle hooks",
+    "Context API state",
+  ],
+};
+
+// Where I've worked. Titles and dates only, by choice.
+export const work = [
+  {
+    company: "Optum",
+    title: "Senior Full Stack AI Engineer",
+    team: "Artificial Intelligence & Machine Learning",
+    period: "2026 to present",
+    current: true,
+  },
+  {
+    company: "Dassault Systèmes",
+    title: "Software Engineering Specialist",
+    team: null,
+    period: "2022 to 2026",
+    current: false,
+  },
+  {
+    company: "Infostretch (Apexon)",
+    title: "Software Engineer",
+    team: null,
+    period: "2021 to 2022",
+    current: false,
+  },
+  {
+    company: "Cognizant Technology Solutions",
+    title: "Programmer Analyst",
+    team: null,
+    period: "2019 to 2021",
+    current: false,
+  },
+];
+
+// Taken from the Technical Skills section of the CV, as written.
+export const skills = [
+  {
+    group: "Languages",
+    items: ["JavaScript (ES6+)", "TypeScript", "PHP", "SQL", "HTML5", "CSS3"],
+  },
+  {
+    group: "Core Computer Science",
+    items: [
+      "Data Structures & Algorithms (DSA)",
+      "Problem Solving",
+      "Object-Oriented Programming (OOP)",
+      "Design Patterns",
+      "System Design",
+      "Software Architecture",
+    ],
+  },
+  {
+    group: "Frontend",
+    items: [
+      "React",
+      "Next.js",
+      "React Native",
+      "Tailwind CSS",
+      "Jest",
+      "React Testing Library (RTL)",
+    ],
+  },
+  {
+    group: "Backend & Databases",
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST API Design",
+      "GraphQL",
+      "Microservices",
+      "Distributed Systems",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Qdrant",
+    ],
+  },
+  {
+    group: "AI / GenAI",
+    items: [
+      "Generative AI",
+      "Large Language Models (LLMs)",
+      "Retrieval-Augmented Generation (RAG)",
+      "Agentic AI",
+      "LangChain",
+      "LangGraph",
+      "AI Agents",
+      "Prompt Engineering",
+      "Embeddings",
+      "Vector Search",
+      "Semantic Search",
+      "Ollama",
+      "OpenAI",
+      "Google Gemini",
+    ],
+  },
+  {
+    group: "Cloud & DevOps",
+    items: [
+      "AWS",
+      "Azure",
+      "Docker",
+      "CI/CD",
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins",
+      "SonarQube",
+      "Git",
+    ],
+  },
+  {
+    group: "Platforms & Tools",
+    items: [
+      "Firebase",
+      "Supabase",
+      "Google APIs",
+      "Swagger",
+      "Postman",
+      "Agile",
+      "Scrum",
+      "SDLC",
+      "JIRA",
+      "Figma",
+    ],
+  },
+];
+
+export const challenges = [
+  {
+    name: "Rajasthan Hackathon 4.0",
+    year: "2018",
+    result: "Finalist",
+    detail: "Built a tourism website for the Government of Rajasthan in under 48 hours.",
+  },
+  {
+    name: "Google India Scholarship",
+    year: "2018",
+    result: "Top 350 of 10,000",
+    detail: "Awarded the Udacity Front End Nanodegree scholarship after the first phase.",
+  },
+  {
+    name: "India Innovation Initiative",
+    year: "2017",
+    result: "Top 25 in India",
+    detail: "National innovation challenge by CII, DST and AICTE. Entry: a smart electronic accessory.",
+  },
+  {
+    name: "3M-CII Young Innovators Challenge",
+    year: "2017",
+    result: "Semi-finalist",
+    detail: "Solo entry: EcoAlly, a green irrigation system.",
+  },
+];
