@@ -283,8 +283,8 @@ export default function Home() {
                   {job.team && <p className="text-muted">{job.team}</p>} 
                   {job.awards.length > 0 && (
                     <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-                      {job.awards.map((award) => (
-                        <li key={award.name} className="flex items-center gap-1.5">
+                      {job.awards.map((award, index) => (
+                        <li key={index} className="flex items-center gap-1.5">
                           <span aria-hidden className="text-amber">
                             ★
                           </span>

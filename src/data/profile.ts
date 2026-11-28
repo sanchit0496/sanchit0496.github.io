@@ -3,7 +3,7 @@
 
 export const profile = {
   name: "Sanchit",
-  positioning: "Software Engineer, Full Stack and AI Engineering",
+  positioning: "Senior Software Engineer, Full Stack and AI Engineering",
   email: "sanchit0496@gmail.com",
   siteUrl: "https://sanchit0496.github.io",
   githubUser: "sanchit0496",
@@ -168,7 +168,7 @@ export const repos = [
     stars: null,
     built: "Express middleware that records response time, payload size and status for every request and generates an HTML report with charts.",
     tags: ["Node.js", "Express", "Chart.js"],
-    extra: { pill: "2,000+ npm downloads", href: "https://www.npmjs.com/package/metricboard" },
+    extra: { pill: "2,500+ npm downloads", href: "https://www.npmjs.com/package/metricboard" },
   },
 ];
 
@@ -372,7 +372,7 @@ export const ebook = {
 // Where I've worked, and the awards I received there. No project details, by choice.
 export const work = [
   {
-    company: "Optum",
+    company: "Optum, UnitedHealth Group",
     title: "Senior Full Stack AI Engineer",
     team: "Artificial Intelligence & Machine Learning",
     period: "2026 to present",
@@ -397,7 +397,8 @@ export const work = [
     period: "2021 to 2022",
     current: false,
     awards: [
-      { name: "Pat on the Back", when: "Mar 2022" },
+      { name: "Pat on Back", when: "Mar 2022" },
+      { name: "Pat on Back", when: "Jun 2022" },
       { name: "Rising Star", when: "Q3 2021" },
     ],
   },
@@ -506,38 +507,51 @@ export const skills = [
   },
 ];
 
+
 export const challenges = [
   {
     name: "Rajasthan Hackathon 4.0",
     year: "2018",
+    date: "March 2018",
     result: "Finalist",
     category: "Government Hackathon",
+    issuer: "Government of Rajasthan",
     detail:
-      "Developed a tourism-focused web platform for the Government of Rajasthan during a 48-hour hackathon, reaching the finalist stage.",
+      "Selected as a finalist in a 36-hour innovation challenge organized by the Government of Rajasthan. Developed a tourism-focused web platform, working under strict time constraints to build a technology-driven solution.",
   },
   {
-    name: "Google India Scholarship",
+    name: "Google India Challenge Scholarship",
     year: "2018",
-    result: "Top 350 of 10,000",
+    date: "February 2018",
+    result: "Top 350 of 10,000+",
     category: "Scholarship & Recognition",
+    issuer: "Google",
     detail:
-      "Selected among the top 350 candidates from 10,000 applicants in the Google India Scholarship program, earning the Udacity Front End Nanodegree scholarship after the initial selection phase.",
+      "Awarded the Google India Challenge Scholarship to pursue Udacity's Front-End Web Developer Nanodegree. Advanced to Phase 2 and ranked among the top 350 performers from an initial cohort of over 10,000 scholarship recipients.",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:6367047212165365761/",
   },
   {
     name: "India Innovation Initiative",
     year: "2017",
-    result: "Top 25 in India",
+    date: "October 2017",
+    result: "Finalist",
     category: "National Innovation Challenge",
+    issuer: "CII, DST & AICTE",
+    project: "Multipurpose Smart Electronic Accessory",
     detail:
-      "Recognized among the top 25 entries nationally in an innovation initiative organized by CII, DST and AICTE. Submitted an idea for a smart electronic accessory.",
+      "Selected among the top 25 innovators in a national innovation initiative organized by CII, in partnership with the Department of Science & Technology and AICTE. Presented a working prototype before an expert jury, demonstrating its technical implementation and practical applications.",
   },
   {
     name: "3M-CII Young Innovators Challenge",
     year: "2017",
-    result: "Semi-finalist",
+    date: "October 2017",
+    result: "Semi-Finalist",
     category: "Innovation Challenge",
+    issuer: "3M India & CII",
+    project: "EcoAlly – The Green Irrigation System",
     detail:
-      "Reached the semi-final stage with EcoAlly, an independently developed concept for a sustainable irrigation system focused on efficient water usage.",
+      "Recognized as a semi-finalist in the Young Innovators Challenge organized by 3M India in partnership with CII. Presented EcoAlly, an innovative irrigation concept focused on sustainable water management and smarter irrigation practices.",
   },
 ];
+
 
