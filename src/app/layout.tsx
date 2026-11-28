@@ -5,9 +5,9 @@ import "./globals.css";
 import { profile } from "@/data/profile";
 
 const description =
-  "Software engineer with 7+ years in full-stack and AI engineering. Open-source author, technical writer with over a million article views, Topmate mentor, and author of Bravo React JS Machine Coding.";
+  "Sanchit is a Senior Software Engineer with 7+ years of experience building scalable software solutions across full-stack engineering and AI. Explore his technical writing, open-source work, engineering projects, and developer mentorship.";   
 
-export const metadata: Metadata = {
+  export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: `${profile.name} – Senior Software Engineer, Full Stack and AI`,
   description,
