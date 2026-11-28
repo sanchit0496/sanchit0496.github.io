@@ -84,6 +84,7 @@ export function BrandLink({
     <a
       href={href}
       aria-label={label}
+      target="_blank"
       title={label}
       className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink hover:border-ink hover:bg-ink hover:text-paper"
     >

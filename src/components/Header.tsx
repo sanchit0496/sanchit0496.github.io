@@ -20,6 +20,7 @@ export function Header() {
     <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
       <a
         href="#main"
+        target="_blank"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-ink focus:px-3 focus:py-1 focus:text-paper"
       >
         Skip to content
@@ -28,6 +29,7 @@ export function Header() {
         <a
           href="#top"
           className="font-display text-xl font-bold tracking-tight"
+          target="_blank"
           onClick={() => setOpen(false)}
         >
           {profile.name}
@@ -40,6 +42,7 @@ export function Header() {
                 <a
                   href={item.href}
                   className="text-muted hover:text-ink hover:underline hover:underline-offset-4"
+                  target="_blank"
                 >
                   {item.label}
                 </a>
@@ -71,6 +74,7 @@ export function Header() {
                 <a
                   href={item.href}
                   className="block py-2.5 font-display text-lg font-semibold"
+                  target="_blank"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}

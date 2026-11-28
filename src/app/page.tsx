@@ -44,6 +44,7 @@ export default function Home() {
             <a
               href={links.github}
               className="link inline-flex items-center gap-2 text-[0.95rem] font-semibold"
+              target="_blank"
             >
               <GithubIcon aria-hidden className="h-[1.1em] w-[1.1em]" />
               View all repositories on GitHub
@@ -99,6 +100,7 @@ export default function Home() {
             {writing.featured.map((post) => (
               <li key={post.href}>
                 <a
+                target="_blank"
                   href={post.href}
                   className="group flex h-full flex-col justify-between rounded-2xl bg-ink p-6 text-paper sm:p-8"
                 >
@@ -123,6 +125,7 @@ export default function Home() {
                       <a
                         href={post.href}
                         className="font-semibold hover:underline hover:underline-offset-4"
+                        target="_blank"
                       >
                         {post.title}
                       </a>
@@ -135,7 +138,7 @@ export default function Home() {
           </div>
 
           <p className="mt-10">
-            <a href={links.medium} className="link font-semibold">
+            <a href={links.medium} className="link font-semibold" target="_blank">
               View all articles on Medium
             </a>
           </p>
@@ -170,6 +173,7 @@ export default function Home() {
             <a
               href={links.topmate}
               className="inline-block rounded-full bg-ink px-6 py-3 font-semibold text-paper hover:bg-cobalt"
+              target="_blank"
             >
               Book a session on Topmate
             </a>
@@ -239,6 +243,7 @@ export default function Home() {
                 <a
                   href={links.ebook}
                   className="inline-block rounded-full bg-cobalt px-6 py-3 font-semibold text-paper hover:bg-ink"
+                  target="_blank"
                 >
                   View the book on Topmate
                 </a>

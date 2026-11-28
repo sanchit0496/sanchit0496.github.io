@@ -21,18 +21,21 @@ export function Hero() {
         <a
           href="#projects"
           className="rounded-full bg-ink px-6 py-3 font-semibold text-paper hover:bg-cobalt"
+          target="_blank"
         >
           Browse my work
         </a>
         <a
           href="#writing"
           className="rounded-full border border-ink px-6 py-3 font-semibold hover:border-cobalt hover:text-cobalt"
+          target="_blank"
         >
           Read my writing
         </a>
         <a
           href="#contact"
           className="rounded-full border border-ink px-6 py-3 font-semibold hover:border-cobalt hover:text-cobalt"
+          target="_blank"
         >
           Let&rsquo;s connect
         </a>
@@ -45,6 +48,7 @@ export function Hero() {
               <a
                 href={fact.href}
                 className="hover:underline hover:underline-offset-4"
+                target="_blank"
               >
                 {fact.label}
               </a>

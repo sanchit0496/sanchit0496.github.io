@@ -72,6 +72,7 @@ export function Contact() {
                 aria-label={hint}
                 rel="me noopener"
                 className="group flex w-16 flex-col items-center gap-2"
+                target="_blank"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-paper/30 transition-colors group-hover:border-amber group-hover:bg-amber group-hover:text-[#131c33]">
                   <Icon aria-hidden className="h-5 w-5" />
