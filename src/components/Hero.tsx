@@ -70,7 +70,7 @@ export function Hero() {
       </div>
 
       <dl
-        className="rise mt-14 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-line pt-8 md:grid-cols-4"
+        className="rise mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5"       
         style={step(after + 3)}
       >
         {facts.map((fact) => (
@@ -83,7 +83,7 @@ export function Hero() {
                 {fact.label}
               </a>
             </dt>
-            <dd className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-none tracking-tight">
+            <dd className="font-display text-[clamp(2.25rem,4.2vw,3.25rem)] font-bold leading-none tracking-tight"> 
               <CountUp figure={fact.figure} />
             </dd>
           </div>

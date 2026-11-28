@@ -13,6 +13,9 @@ const nav = [
   { href: "#contact", label: "Contact" },
 ];
 
+// Put the PDF in public/ with this name.
+const CV_PATH = "/Sanchit_CV.pdf";
+
 export function Header() {
   const [open, setOpen] = useState(false);
 
@@ -20,7 +23,6 @@ export function Header() {
     <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
       <a
         href="#main"
-        target="_blank"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-ink focus:px-3 focus:py-1 focus:text-paper"
       >
         Skip to content
@@ -29,27 +31,34 @@ export function Header() {
         <a
           href="#top"
           className="font-display text-xl font-bold tracking-tight"
-          target="_blank"
           onClick={() => setOpen(false)}
         >
           {profile.name}
         </a>
 
-        <nav aria-label="Sections" className="hidden lg:block">
-          <ul className="flex gap-6 text-[0.95rem]">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="text-muted hover:text-ink hover:underline hover:underline-offset-4"
-                  target="_blank"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="hidden items-center gap-6 lg:flex">
+          <nav aria-label="Sections">
+            <ul className="flex gap-6 text-[0.95rem]">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="text-muted hover:text-ink hover:underline hover:underline-offset-4"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <a
+            href={CV_PATH}
+            download
+            className="rounded-full bg-ink px-4 py-1.5 text-[0.95rem] font-semibold text-paper hover:bg-cobalt"
+          >
+            Download CV
+          </a>
+        </div>
 
         <button
           type="button"
@@ -74,13 +83,22 @@ export function Header() {
                 <a
                   href={item.href}
                   className="block py-2.5 font-display text-lg font-semibold"
-                  target="_blank"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
                 </a>
               </li>
             ))}
+            <li className="py-3">
+              <a
+                href={CV_PATH}
+                download
+                className="inline-block rounded-full bg-ink px-5 py-2 font-semibold text-paper"
+                onClick={() => setOpen(false)}
+              >
+                Download CV
+              </a>
+            </li>
           </ul>
         </nav>
       )}

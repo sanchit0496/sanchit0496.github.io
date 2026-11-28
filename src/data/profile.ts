@@ -23,12 +23,12 @@ export const links = {
 
 // The four numbers under the hero. Each one jumps to its section.
 export const facts = [
+  { figure: "33.1K+", label: "LinkedIn followers", href: "https://www.linkedin.com/in/sanchit0496/" },
+  { figure: "1.1M+", label: "Article views", href: "#writing" },
   { figure: "1,300+", label: "GitHub stars", href: "#projects" },
-  { figure: "1M+", label: "Article views", href: "#writing" },
   { figure: "330+", label: "Mentorship sessions", href: "#mentorship" },
   { figure: "4.9/5", label: "Mentorship rating", href: "#mentorship" },
-];
-
+]; 
 // The paragraph that opens each section. Keep these to two or three lines.
 export const leads = {
   projects:
