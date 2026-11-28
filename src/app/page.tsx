@@ -268,7 +268,7 @@ export default function Home() {
             {work.map((job) => (
               <li
                 key={job.company}
-                className="grid gap-x-8 gap-y-1 py-6 md:grid-cols-[1fr_1fr_auto] md:items-baseline"
+                className="grid gap-x-8 gap-y-1 py-6 md:grid-cols-[1fr_1fr_9rem] md:items-baseline"
               >
                 <h3 className="flex flex-wrap items-center gap-3 font-display text-2xl font-semibold tracking-tight">
                   {job.company}
@@ -280,7 +280,24 @@ export default function Home() {
                 </h3>
                 <div>
                   <p className="font-semibold">{job.title}</p>
-                  {job.team && <p className="text-muted">{job.team}</p>}
+                  {job.team && <p className="text-muted">{job.team}</p>} 
+                  {job.awards.length > 0 && (
+                    <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                      {job.awards.map((award) => (
+                        <li key={award.name} className="flex items-center gap-1.5">
+                          <span aria-hidden className="text-amber">
+                            ★
+                          </span>
+                          <span>
+                            {award.name}
+                            {award.when && (
+                              <span className="text-muted"> ({award.when})</span>
+                            )}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 <p className="text-muted md:text-right">{job.period}</p>
               </li>

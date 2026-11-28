@@ -369,6 +369,7 @@ export const ebook = {
 };
 
 // Where I've worked. Titles and dates only, by choice.
+// Where I've worked, and the awards I received there. No project details, by choice.
 export const work = [
   {
     company: "Optum",
@@ -376,6 +377,7 @@ export const work = [
     team: "Artificial Intelligence & Machine Learning",
     period: "2026 to present",
     current: true,
+    awards: [],
   },
   {
     company: "Dassault Systèmes",
@@ -383,6 +385,10 @@ export const work = [
     team: null,
     period: "2022 to 2026",
     current: false,
+    awards: [
+      { name: "Future Catalyst", when: "Dec 2025" },
+      { name: "Evangelist", when: "H2 2022" },
+    ],
   },
   {
     company: "Infostretch (Apexon)",
@@ -390,6 +396,10 @@ export const work = [
     team: null,
     period: "2021 to 2022",
     current: false,
+    awards: [
+      { name: "Pat on the Back", when: "Mar 2022" },
+      { name: "Rising Star", when: "Q3 2021" },
+    ],
   },
   {
     company: "Cognizant Technology Solutions",
@@ -397,6 +407,9 @@ export const work = [
     team: null,
     period: "2019 to 2021",
     current: false,
+    awards: [
+      { name: "Double Cloud Star", when: "Q1 2021" },
+    ],
   },
 ];
 
@@ -498,24 +511,33 @@ export const challenges = [
     name: "Rajasthan Hackathon 4.0",
     year: "2018",
     result: "Finalist",
-    detail: "Built a tourism website for the Government of Rajasthan in under 48 hours.",
+    category: "Government Hackathon",
+    detail:
+      "Developed a tourism-focused web platform for the Government of Rajasthan during a 48-hour hackathon, reaching the finalist stage.",
   },
   {
     name: "Google India Scholarship",
     year: "2018",
     result: "Top 350 of 10,000",
-    detail: "Awarded the Udacity Front End Nanodegree scholarship after the first phase.",
+    category: "Scholarship & Recognition",
+    detail:
+      "Selected among the top 350 candidates from 10,000 applicants in the Google India Scholarship program, earning the Udacity Front End Nanodegree scholarship after the initial selection phase.",
   },
   {
     name: "India Innovation Initiative",
     year: "2017",
     result: "Top 25 in India",
-    detail: "National innovation challenge by CII, DST and AICTE. Entry: a smart electronic accessory.",
+    category: "National Innovation Challenge",
+    detail:
+      "Recognized among the top 25 entries nationally in an innovation initiative organized by CII, DST and AICTE. Submitted an idea for a smart electronic accessory.",
   },
   {
     name: "3M-CII Young Innovators Challenge",
     year: "2017",
     result: "Semi-finalist",
-    detail: "Solo entry: EcoAlly, a green irrigation system.",
+    category: "Innovation Challenge",
+    detail:
+      "Reached the semi-final stage with EcoAlly, an independently developed concept for a sustainable irrigation system focused on efficient water usage.",
   },
 ];
+
