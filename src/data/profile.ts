@@ -13,7 +13,7 @@ export const profile = {
 
 export const links = {
   github: "https://github.com/sanchit0496",
-  linkedin: "https://www.linkedin.com/in/sanchit0496/",
+  linkedin: "https://www.linkedin.com/in/sanchit0496/", 
   medium: "https://medium.com/@sanchit0496",
   topmate: "https://topmate.io/sanchit496",
   ebook: "https://topmate.io/sanchit496/1355781",
@@ -23,10 +23,10 @@ export const links = {
 
 // The four numbers under the hero. Each one jumps to its section.
 export const facts = [
+  { figure: "1,300+", label: "GitHub stars", href: "#projects" },
+  { figure: "1M+", label: "Article views", href: "#writing" },
   { figure: "330+", label: "Mentorship sessions", href: "#mentorship" },
   { figure: "4.9/5", label: "Mentorship rating", href: "#mentorship" },
-  { figure: "1M+", label: "Article views", href: "#writing" },
-  { figure: "1,300+", label: "GitHub stars", href: "#projects" },
 ];
 
 // The paragraph that opens each section. Keep these to two or three lines.
