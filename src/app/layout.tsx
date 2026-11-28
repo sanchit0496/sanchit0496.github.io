@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.jpeg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Sanchit – Senior Full Stack AI Engineer",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${profile.name} – Senior Full Stack AI Engineer`,
     description,
-    images: ["/og-image.jpeg"],
+    images: ["/og-image.png"],
   },
 };
 
