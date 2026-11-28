@@ -72,14 +72,22 @@ body {
   text-decoration-thickness: 2px;
 }
 
-/* The one piece of motion on the page: the hero bars draw in on load. */
-.bar {
-  transform-origin: left center;
-  animation: draw 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+/*
+ * Hero load-in. Elements rise into place one after another, in the order set
+ * by --i (see Hero.tsx). It runs once, on page load, and nowhere else.
+ */
+.rise,
+.rise-word {
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
 }
-@keyframes draw {
+.rise-word {
+  display: inline-block;
+}
+@keyframes rise {
   from {
-    transform: scaleX(0);
+    opacity: 0;
+    transform: translateY(0.5em);
   }
 }
 
@@ -87,7 +95,8 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .bar {
+  .rise,
+  .rise-word {
     animation: none;
   }
 }
