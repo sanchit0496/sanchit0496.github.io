@@ -7,7 +7,7 @@ export function Hero() {
       className="mx-auto max-w-6xl px-5 pb-14 pt-14 md:px-8 md:pb-20 md:pt-20"
     >
       <p className="font-display text-4xl font-semibold text-cobalt">
-        Hi, I&rsquo;m {profile.name}.
+        Hi, I&rsquo;m {profile.name}
       </p>
       <p className="mt-1 text-muted">{profile.positioning}</p>
       <h1 className="mt-6 max-w-[17ch] font-display text-[clamp(2.6rem,7.5vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.035em]">
