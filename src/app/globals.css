@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f2f4f8;
+  --surface: #ffffff;
+  --ink: #131c33;
+  --muted: #566078;
+  --line: #d3d9e6;
+  --cobalt: #2444d6;
+  --amber: #e89c00;
+  --before: #b9c1d3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1629;
+    --surface: #172039;
+    --ink: #edf0f7;
+    --muted: #9ba6bf;
+    --line: #2a3554;
+    --cobalt: #8ea2ff;
+    --amber: #ffb824;
+    --before: #46527a;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-cobalt: var(--cobalt);
+  --color-amber: var(--amber);
+  --color-before: var(--before);
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--amber);
+  color: #131c33;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Text links: underlined so they never depend on colour alone. */
+.link {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The one piece of motion on the page: the hero bars draw in on load. */
+.bar {
+  transform-origin: left center;
+  animation: draw 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bar {
+    animation: none;
+  }
+}
