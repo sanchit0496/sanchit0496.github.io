@@ -9,10 +9,10 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title: `${profile.name} – Software Engineer, Full Stack and AI`,
+  title: `${profile.name} – Senior Software Engineer, Full Stack and AI`,
   description,
   openGraph: {
-    title: `${profile.name} – Software Engineer, Full Stack and AI`,
+    title: `${profile.name} – Senior Software Engineer, Full Stack and AI`,
     description,
     url: profile.siteUrl,
     type: "website",
