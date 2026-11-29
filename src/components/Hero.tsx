@@ -27,7 +27,7 @@ export function Hero() {
 
       <h1
         aria-label={profile.headline}
-        className="mt-6 max-w-[17ch] font-display text-[clamp(2.6rem,7.5vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.035em]"
+        className="mt-6 max-w-[11.3em] font-display text-[clamp(2.6rem,7.5vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.035em]"
       >
         {words.map((word, i) => (
           <span key={i} aria-hidden>
@@ -70,7 +70,7 @@ export function Hero() {
       </div>
 
       <dl
-        className="rise mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5"       
+        className="rise mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5"
         style={step(after + 3)}
       >
         {facts.map((fact) => (
@@ -83,7 +83,7 @@ export function Hero() {
                 {fact.label}
               </a>
             </dt>
-            <dd className="font-display text-[clamp(2.25rem,4.2vw,3.25rem)] font-bold leading-none tracking-tight"> 
+            <dd className="font-display text-[clamp(2.25rem,4.2vw,3.25rem)] font-bold leading-none tracking-tight">
               <CountUp figure={fact.figure} />
             </dd>
           </div>

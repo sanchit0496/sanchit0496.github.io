@@ -84,7 +84,9 @@ export function CountUp({ figure }: { figure: string }) {
 
   return (
     <span ref={ref} className="tabular-nums">
+      {/* Sighted visitors see the count; screen readers get the final figure once. */}
       <span aria-hidden>{shown}</span>
+      <span className="sr-only">{figure}</span>
     </span>
   );
 }

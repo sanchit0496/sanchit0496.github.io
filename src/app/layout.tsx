@@ -1,9 +1,27 @@
-
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/figtree";
+import localFont from "next/font/local";
 import "./globals.css";
 import { profile } from "@/data/profile";
+
+/*
+ * Fonts are loaded through next/font, which does two things for page speed:
+ * it preloads the files, so they usually arrive before the first paint, and
+ * it generates a fallback font with matching metrics, so text does not jump
+ * if the real font arrives late.
+ */
+const display = localFont({
+  src: "./fonts/bricolage-grotesque-latin-wght-normal.woff2",
+  weight: "200 800",
+  display: "swap",
+  variable: "--font-bricolage",
+});
+
+const sans = localFont({
+  src: "./fonts/figtree-latin-wght-normal.woff2",
+  weight: "300 900",
+  display: "swap",
+  variable: "--font-figtree",
+});
 
 const description =
   "Sanchit is a Senior Software Engineer with 7+ years of experience building scalable software solutions across full-stack engineering and AI. Explore his technical writing, open-source work, engineering projects, and developer mentorship.";
@@ -47,7 +65,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="antialiased">
+    <html
+      lang="en"
+      className={`${display.variable} ${sans.variable} antialiased`}
+    >
       <body>{children}</body>
     </html>
   );

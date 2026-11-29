@@ -69,18 +69,25 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
           <p className="order-last text-sm font-semibold text-muted sm:hidden">
             {index + 1} of {items.length}
           </p>
-          <div className="order-last hidden gap-2 sm:flex">
+          <div className="order-last hidden sm:flex">
             {items.map((t, i) => (
+              // The button is a 24px tap target; the dot inside it is the visible part.
               <button
                 key={t.who + i}
                 type="button"
                 aria-label={`Show testimonial ${i + 1} of ${items.length}`}
                 aria-current={i === index}
                 onClick={() => setIndex(i)}
-                className={`h-2.5 rounded-full transition-all ${
-                  i === index ? "w-7 bg-ink" : "w-2.5 bg-line hover:bg-muted"
-                }`}
-              />
+                className="group flex h-6 min-w-6 items-center justify-center px-1"
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all ${
+                    i === index
+                      ? "w-7 bg-ink"
+                      : "w-2.5 bg-line group-hover:bg-muted"
+                  }`}
+                />
+              </button>
             ))}
           </div>
           <div className="flex gap-2">
