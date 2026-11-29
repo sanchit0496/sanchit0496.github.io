@@ -33,7 +33,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="What people say after a session"
-      className="mx-auto mt-12 max-w-[52rem] rounded-2xl bg-surface p-6 text-center sm:p-10"
+      className="mx-auto mt-12 max-w-[52rem] rounded-2xl bg-surface p-6 text-center sm:p-24"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

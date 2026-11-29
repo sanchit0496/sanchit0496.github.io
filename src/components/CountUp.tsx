@@ -83,7 +83,7 @@ export function CountUp({ figure }: { figure: string }) {
   }
 
   return (
-    <span ref={ref} className="tabular-nums" aria-label={figure}>
+    <span ref={ref} className="tabular-nums">
       <span aria-hidden>{shown}</span>
     </span>
   );
