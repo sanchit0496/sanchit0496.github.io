@@ -191,14 +191,19 @@ export const writing = {
       topic: "AI",
       posts: [
         {
+          title: "Building Reliable RAG Systems: Evaluation, Retrieval Optimization, and Hallucination Reduction",
+          href: "https://medium.com/@sanchit0496/building-reliable-rag-systems-evaluation-retrieval-optimization-and-hallucination-reduction-b451b5c0283c",
+          date: "Nov 2026",
+        },
+        {
+          title: "How to build Cost-Efficient Agentic AI Applications: 10 Engineering Strategies That Actually Matter",
+          href: "https://medium.com/@sanchit0496/how-to-build-cost-efficient-agentic-ai-applications-10-engineering-strategies-that-actually-matter-0d7fa9f7a6ba",
+          date: "Nov 2026",
+        },
+        {
           title: "Building AI Agents with JavaScript and TypeScript",
           href: "https://medium.com/@sanchit0496/building-ai-agents-with-javascript-and-typescript-349c68f2e024",
           date: "Mar 2026",
-        },
-        {
-          title: "GPT-5 Features Explained: Smarter AI, Code Generation, Voice Mode & More",
-          href: "https://medium.com/swlh/gpt-5-features-explained-smarter-ai-code-generation-voice-mode-more-aaae58ecb341",
-          date: "Aug 2025",
         },
       ],
     },
