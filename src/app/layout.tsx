@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { profile } from "@/data/profile";
+import { links, profile } from "@/data/profile";
 
 /*
  * Fonts are loaded through next/font, which does two things for page speed:
@@ -28,6 +28,8 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
+  // Tells search engines this is the one true address of the page.
+  alternates: { canonical: "/" },
   title: `${profile.name} – Senior Full Stack AI Engineer`,
   description,
   openGraph: {
@@ -52,6 +54,67 @@ export const metadata: Metadata = {
   },
 };
 
+/*
+ * Structured data: a machine-readable description of who this site is about.
+ * Search engines use it to connect the site to the profiles listed in sameAs.
+ * Everything here should also be visible somewhere on the page.
+ */
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${profile.siteUrl}/#website`,
+      url: `${profile.siteUrl}/`,
+      name: `${profile.name} – Senior Full Stack AI Engineer`,
+      description,
+      inLanguage: "en",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${profile.siteUrl}/#page`,
+      url: `${profile.siteUrl}/`,
+      isPartOf: { "@id": `${profile.siteUrl}/#website` },
+      mainEntity: { "@id": `${profile.siteUrl}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${profile.siteUrl}/#person`,
+      name: profile.name,
+      url: `${profile.siteUrl}/`,
+      image: `${profile.siteUrl}/og-image.jpg`,
+      jobTitle: "Senior Full Stack AI Engineer",
+      description,
+      worksFor: { "@type": "Organization", name: "Optum" },
+      knowsAbout: [
+        "Full-stack engineering",
+        "Artificial intelligence",
+        "Retrieval-augmented generation",
+        "Agentic AI",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Software architecture",
+        "System design",
+      ],
+      sameAs: [
+        links.linkedin,
+        links.github,
+        links.medium,
+        links.topmate,
+        links.unacademy,
+      ],
+    },
+  ],
+};
+
+/*
+ * Runs before the page paints, so the right theme is there from the first
+ * frame: the visitor's saved choice if they made one, otherwise their device
+ * setting.
+ */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f2f4f8" },
@@ -68,8 +131,19 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${display.variable} ${sans.variable} antialiased`}
+      // The theme script below changes data-theme before React loads.
+      suppressHydrationWarning
     >
-      <body>{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </body>
     </html>
   );
 }

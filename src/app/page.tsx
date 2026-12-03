@@ -1,8 +1,10 @@
+import Image from "next/image";
 import { Contact } from "@/components/Contact";
 import { FeaturedGrid } from "@/components/FeaturedCard";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { RepoStars } from "@/components/RepoStars";
+import { Screenshots } from "@/components/Screenshots";
 import {
   BrandLink,
   GithubIcon,
@@ -19,12 +21,16 @@ import {
   leads,
   links,
   mentorship,
+  metricboard,
   profile,
   repos,
   skills,
   work,
   writing,
 } from "@/data/profile";
+
+// Put the cover in public/ with this exact name.
+import bookCover from "../../public/book-image.png";
 
 const repoUrl = (repo: string) => `${links.github}/${repo}`;
 
@@ -50,49 +56,84 @@ export default function Home() {
               View all repositories on GitHub
             </a>
           </div>
-          <ul className="mt-6 grid gap-5 md:grid-cols-2">
+          <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {repos.map((r) => (
               <li
                 key={r.repo}
-                className="flex flex-col rounded-2xl border border-line bg-surface px-6 py-5 sm:px-7"
+                className="flex flex-col rounded-2xl border border-line bg-surface px-6 py-5 last:md:max-lg:col-span-2"
               >
-                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <div className="flex items-start justify-between gap-x-4">
                   <h4 className="font-display text-xl font-semibold leading-snug tracking-tight">
                     {r.name}
                   </h4>
-                  {r.extra ? (
-                    <span className="whitespace-nowrap rounded-full bg-amber/15 px-2.5 py-0.5 text-sm font-semibold">
-                      {r.extra.pill}
-                    </span>
-                  ) : (
-                    <RepoStars
-                      user={profile.githubUser}
-                      repo={r.repo}
-                      fallback={r.stars}
-                    />
-                  )}
+                  <RepoStars
+                    user={profile.githubUser}
+                    repo={r.repo}
+                    fallback={r.stars}
+                  />
                 </div>
                 <p className="mt-2 grow text-[1rem] text-muted">{r.built}</p>
                 <div className="mt-4 flex items-center justify-between gap-x-6 gap-y-3">
                   <Tags items={r.tags} />
-                  <div className="flex gap-2">
-                    <BrandLink
-                      brand="github"
-                      href={repoUrl(r.repo)}
-                      label={`View ${r.name} on GitHub`}
-                    />
-                    {r.extra && (
-                      <BrandLink
-                        brand="npm"
-                        href={r.extra.href}
-                        label={`View ${r.name} on npm`}
-                      />
-                    )}
-                  </div>
+                  <BrandLink
+                    brand="github"
+                    href={repoUrl(r.repo)}
+                    label={`View ${r.name} on GitHub`}
+                  />
                 </div>
               </li>
             ))}
           </ul>
+
+          {/* MetricBoard: a wider card with a slideshow of the reports it generates. */}
+          <article className="mt-5 grid overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+            <div className="flex flex-col px-6 py-6 sm:px-7">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <h4 className="font-display text-xl font-semibold leading-snug tracking-tight">
+                  {metricboard.name}
+                </h4>
+                <span className="whitespace-nowrap rounded-full bg-amber/15 px-2.5 py-0.5 text-sm font-semibold">
+                  {metricboard.pill}
+                </span>
+              </div>
+              <p className="mt-2 text-[1rem] text-muted">{metricboard.built}</p>
+              <ul className="mt-4 grow list-disc space-y-1.5 pl-5 text-[1rem] text-muted marker:text-amber">
+                {metricboard.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <div className="mt-5">
+                <Tags items={metricboard.tags} />
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <a
+                  href={metricboard.article}
+                  className="link text-[0.95rem] font-semibold"
+                  target="_blank"
+                >
+                  Read how it works
+                </a>
+                <div className="flex gap-2">
+                  <BrandLink
+                    brand="github"
+                    href={repoUrl(metricboard.repo)}
+                    label="View MetricBoard on GitHub"
+                  />
+                  <BrandLink
+                    brand="npm"
+                    href={metricboard.npm}
+                    label="View MetricBoard on npm"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="min-w-0 border-t border-line lg:border-l lg:border-t-0">
+              <Screenshots
+                items={metricboard.screenshots}
+                label="MetricBoard screenshots"
+              />
+            </div>
+          </article>
         </Section>
 
         <Section id="writing" title="Writing" lead={leads.writing}>
@@ -100,9 +141,9 @@ export default function Home() {
             {writing.featured.map((post) => (
               <li key={post.href}>
                 <a
-                target="_blank"
                   href={post.href}
-                  className="group flex h-full flex-col justify-between rounded-2xl bg-ink p-6 text-paper sm:p-8"
+                  className="group flex h-full flex-col justify-between rounded-2xl bg-panel p-6 text-panel-fg sm:p-8"
+                  target="_blank"
                 >
                   <p className="text-sm font-semibold text-amber">
                     Featured, {post.topic}
@@ -145,11 +186,13 @@ export default function Home() {
         </Section>
 
         <Section id="mentorship" title="Mentorship" lead={leads.mentorship}>
-          <dl className="flex flex-wrap gap-x-12 gap-y-6">
+          <dl className="grid max-w-md grid-cols-3 gap-x-4 sm:flex sm:max-w-none sm:gap-x-12">
             {mentorship.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse">
-                <dt className="mt-1 text-muted">{stat.label}</dt>
-                <dd className="font-display text-4xl font-bold leading-none tracking-tight">
+              <div key={stat.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-sm leading-snug text-muted sm:text-base">
+                  {stat.label}
+                </dt>
+                <dd className="font-display text-3xl font-bold leading-none tracking-tight sm:text-4xl">
                   {stat.figure}
                 </dd>
               </div>
@@ -183,24 +226,18 @@ export default function Home() {
         <section
           id="book"
           aria-labelledby="book-title"
-          className="border-t border-line bg-surface py-16 md:py-28"
+          className="border-t border-line bg-surface py-14 md:py-28"
         >
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-16 md:px-8">
-            {/* A typographic cover, drawn in CSS. Swap for the real cover image if you like. */}
-            <div
-              aria-hidden
-              className="mx-auto flex aspect-[3/4] w-full max-w-[22rem] -rotate-2 flex-col justify-between rounded-r-xl rounded-l-sm border-l-[12px] border-[#16297f] bg-[#2444d6] p-8 text-white shadow-[0_32px_60px_-24px_rgba(19,28,51,0.6)]"
-            >
-              <p className="font-display text-[clamp(3rem,9vw,4rem)] font-extrabold leading-[0.9] tracking-[-0.04em]">
-                Bravo
-                <br />
-                React JS
-              </p>
-              <div>
-                <p className="font-display text-2xl font-semibold leading-tight">
-                  Machine Coding
-                </p>
-                <p className="mt-2 text-sm opacity-80">Sanchit</p>
+          <div className="mx-auto grid max-w-6xl items-center gap-9 px-5 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-16 md:px-8">
+            {/* The real cover as a 3D book. The spine and back cover are drawn in CSS (.book in globals.css). */}
+            <div className="book-scene mx-auto w-40 md:w-[20rem]">
+              <div className="book">
+                <Image
+                  src={bookCover}
+                  alt={`Cover of ${ebook.title}`}
+                  sizes="(min-width: 768px) 320px, 160px"
+                  className="h-auto w-full"
+                />
               </div>
             </div>
 
@@ -219,27 +256,12 @@ export default function Home() {
               </h2>
               <Lead>{ebook.description}</Lead>
 
-              <div className="mt-8 grid gap-x-10 gap-y-6 lg:grid-cols-2">
-                <div>
-                  <p className="font-semibold">What&rsquo;s inside</p>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-muted marker:text-amber">
-                    {ebook.inside.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <p className="font-semibold">Who it&rsquo;s for</p>
-                  <p className="mt-2 text-muted">{ebook.audience}</p>
-                </div>
-              </div>
-
-              <p className="mt-8 font-semibold">Problems covered</p>
+              <p className="mt-7 font-semibold">Problems covered</p>
               <div className="mt-3">
                 <Tags items={ebook.topics} />
               </div>
 
-              <p className="mt-9">
+              <p className="mt-8">
                 <a
                   href={links.ebook}
                   className="inline-block rounded-full bg-cobalt px-6 py-3 font-semibold text-paper hover:bg-ink"
@@ -285,7 +307,7 @@ export default function Home() {
                 </h3>
                 <div>
                   <p className="font-semibold">{job.title}</p>
-                  {job.team && <p className="text-muted">{job.team}</p>} 
+                  {job.team && <p className="text-muted">{job.team}</p>}
                   {job.awards.length > 0 && (
                     <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
                       {job.awards.map((award, index) => (

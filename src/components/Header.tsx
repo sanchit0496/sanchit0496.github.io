@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { profile } from "@/data/profile";
 
 const nav = [
@@ -18,6 +19,7 @@ const CV_PATH = "/Sanchit_CV.pdf";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
@@ -43,7 +45,8 @@ export function Header() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-muted hover:text-ink hover:underline hover:underline-offset-4"
+                    aria-current={active === item.href.slice(1) ? "location" : undefined}
+                    className="text-muted underline-offset-8 hover:text-ink hover:underline aria-[current]:text-ink aria-[current]:underline aria-[current]:decoration-cobalt aria-[current]:decoration-2"
                   >
                     {item.label}
                   </a>
@@ -51,6 +54,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
+          <ThemeToggle />
           <a
             href={CV_PATH}
             download
@@ -60,15 +64,18 @@ export function Header() {
           </a>
         </div>
 
-        <button
-          type="button"
-          className="-mr-2 rounded-full border border-line px-4 py-1.5 text-[0.95rem] font-semibold lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
+        <div className="-mr-2 flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="rounded-full border border-line px-4 py-1.5 text-[0.95rem] font-semibold"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
 
       {open && (
@@ -82,7 +89,8 @@ export function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="block py-2.5 font-display text-lg font-semibold"
+                  aria-current={active === item.href.slice(1) ? "location" : undefined}
+                  className="block py-2.5 font-display text-lg font-semibold aria-[current]:text-cobalt"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
@@ -104,4 +112,46 @@ export function Header() {
       )}
     </header>
   );
+}
+
+/**
+ * Returns the id of the section the visitor is currently reading, so the
+ * header can highlight its link. A section counts as current while it crosses
+ * a line a little above the middle of the screen. Every section on the page is
+ * watched, including the ones with no link (the hero, Hackathons), so the
+ * highlight clears there instead of sticking to the previous section.
+ */
+function useActiveSection() {
+  const [active, setActive] = useState<string | null>(null);
+  // The footer is short and sits at the very end, so it never reaches the
+  // reading line. It counts as current once most of it is on screen.
+  const [footer, setFooter] = useState<string | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -59% 0px" },
+    );
+    document
+      .querySelectorAll("main section[id]")
+      .forEach((section) => observer.observe(section));
+
+    const footerObserver = new IntersectionObserver(
+      ([entry]) => setFooter(entry.isIntersecting ? entry.target.id : null),
+      { threshold: 0.6 },
+    );
+    const footerEl = document.querySelector("footer[id]");
+    if (footerEl) footerObserver.observe(footerEl);
+
+    return () => {
+      observer.disconnect();
+      footerObserver.disconnect();
+    };
+  }, []);
+
+  return footer ?? active;
 }

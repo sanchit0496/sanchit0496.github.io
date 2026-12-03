@@ -19,7 +19,7 @@ const contacts: { label: string; hint: string; href: string; Icon: IconType }[] 
   },
   {
     label: "Topmate",
-    hint: "Book a session on Topmate",
+    hint: "Book a session",
     href: links.topmate,
     Icon: FiCalendar,
   },
@@ -49,7 +49,7 @@ export function Contact() {
     <footer
       id="contact"
       aria-labelledby="contact-title"
-      className="border-t border-line bg-ink text-paper"
+      className="border-t border-line bg-panel text-panel-fg"
     >
       <div className="mx-auto max-w-6xl px-5 py-14 text-center md:px-8 md:py-16">
         <h2
@@ -74,7 +74,7 @@ export function Contact() {
                 className="group flex w-16 flex-col items-center gap-2"
                 target="_blank"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-paper/30 transition-colors group-hover:border-amber group-hover:bg-amber group-hover:text-[#131c33]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-panel-fg/30 transition-colors group-hover:border-amber group-hover:bg-amber group-hover:text-[#131c33]">
                   <Icon aria-hidden className="h-5 w-5" />
                 </span>
                 <span className="text-sm opacity-80 group-hover:opacity-100">
@@ -85,7 +85,7 @@ export function Contact() {
           ))}
         </ul>
 
-        <p className="mt-10 border-t border-paper/20 pt-5 text-sm opacity-60">
+        <p className="mt-10 border-t border-panel-fg/20 pt-5 text-sm opacity-60">
           © {new Date().getFullYear()} {profile.name}
         </p>
       </div>
