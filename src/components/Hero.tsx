@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { CountUp } from "@/components/CountUp";
-import { facts, profile } from "@/data/profile";
+import { facts, links, profile } from "@/data/profile";
 
 /** Position in the load-in sequence. Each step starts a little after the last. */
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -62,20 +62,20 @@ export function Hero() {
           Read my writing
         </a>
         <a
-          href="#contact"
+          href={links.topmate}
           className="rounded-full border border-ink px-6 py-3 font-semibold hover:border-cobalt hover:text-cobalt"
         >
-          Let&rsquo;s connect
+          Book a session
         </a>
       </div>
 
       <dl
-        className="rise mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5"
+        className="rise mt-14 grid grid-cols-3 gap-x-4 gap-y-8 border-t border-line pt-8 sm:gap-x-6 lg:grid-cols-5"
         style={step(after + 3)}
       >
         {facts.map((fact) => (
-          <div key={fact.label} className="flex flex-col-reverse">
-            <dt className="mt-2 text-muted">
+          <div key={fact.label} className="flex flex-col-reverse justify-end">
+            <dt className="mt-2 text-sm leading-snug text-muted sm:text-base">
               <a
                 href={fact.href}
                 className="hover:underline hover:underline-offset-4"
@@ -83,7 +83,7 @@ export function Hero() {
                 {fact.label}
               </a>
             </dt>
-            <dd className="font-display text-[clamp(2.25rem,4.2vw,3.25rem)] font-bold leading-none tracking-tight">
+            <dd className="font-display text-[clamp(1.25rem,6.2vw,3.25rem)] font-bold leading-none tracking-tight lg:text-[clamp(2.25rem,4.2vw,3.25rem)]">
               <CountUp figure={fact.figure} />
             </dd>
           </div>

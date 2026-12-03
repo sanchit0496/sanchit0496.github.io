@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type Testimonial = { quote: string; who: string; context?: string };
 
@@ -8,13 +8,16 @@ const INTERVAL_MS = 6000;
 
 /**
  * Testimonial slideshow. Advances on its own every few seconds, pauses while
- * the pointer or keyboard focus is on it, and stays still for visitors who
- * ask for reduced motion. With a single testimonial it renders as a plain quote.
+ * the pointer or keyboard focus is on it, can be swiped on touch screens, and
+ * stays still for visitors who ask for reduced motion. With a single
+ * testimonial it renders as a plain quote.
  */
 export function Testimonials({ items }: { items: Testimonial[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const many = items.length > 1;
+  // Where a touch began, so a sideways swipe can change the slide.
+  const touchStart = useRef<number | null>(null);
 
   useEffect(() => {
     if (!many || paused) return;
@@ -33,11 +36,21 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="What people say after a session"
-      className="mx-auto mt-12 max-w-[52rem] rounded-2xl bg-surface p-6 text-center sm:p-24"
+      className="mx-auto mt-12 max-w-[52rem] rounded-2xl bg-surface p-6 text-center sm:px-14 sm:py-10"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      onTouchStart={(e) => {
+        touchStart.current = e.touches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        if (!many || touchStart.current === null) return;
+        const moved = e.changedTouches[0].clientX - touchStart.current;
+        touchStart.current = null;
+        // Left swipe shows the next one, right swipe the previous one.
+        if (Math.abs(moved) > 40) go(moved < 0 ? 1 : -1);
+      }}
     >
       <p className="text-sm font-semibold text-cobalt">
         What people say after a session

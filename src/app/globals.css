@@ -119,6 +119,68 @@ body {
   }
 }
 
+/*
+ * 3D book. The cover image is the front face; the spine and the back cover
+ * are drawn here. The book is turned to face the text beside it, so the
+ * spine shows on the left. Hovering turns it towards the reader.
+ *   --depth  thickness of the book
+ *   --spine  spine colour; match it to the left edge of the cover image
+ */
+.book-scene {
+  --depth: 2.5rem;
+  --spine: #101c4f;
+  perspective: 1400px;
+  /* The shadow is cast by the whole book. Keep it here, not on a face:
+     a shadow on one of the 3D faces makes browsers sort the faces wrongly. */
+  filter: drop-shadow(16px 18px 22px rgba(10, 16, 34, 0.38));
+}
+.book {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(24deg);
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.book-scene:hover .book {
+  transform: rotateY(8deg);
+}
+/* Front cover */
+.book > img {
+  position: relative;
+  display: block;
+  transform: translateZ(calc(var(--depth) / 2));
+  border-radius: 2px 6px 6px 2px;
+}
+/* Spine */
+.book::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--depth) / -2);
+  width: var(--depth);
+  height: 100%;
+  transform: rotateY(-90deg);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--spine) 70%, black),
+    var(--spine) 45%,
+    color-mix(in srgb, var(--spine) 85%, white)
+  );
+}
+/* Back cover */
+.book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--depth) / -2));
+  border-radius: 2px 6px 6px 2px;
+  background: var(--spine);
+}
+@media (max-width: 767px) {
+  .book-scene {
+    --depth: 1.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -126,5 +188,8 @@ body {
   .rise,
   .rise-word {
     animation: none;
+  }
+  .book {
+    transition: none;
   }
 }

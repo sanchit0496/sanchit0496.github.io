@@ -162,15 +162,42 @@ export const repos = [
     tags: ["Node.js", "JWT", "MySQL", "Swagger"],
     extra: null,
   },
-  {
-    repo: "metricboard",
-    name: "MetricBoard",
-    stars: null,
-    built: "Express middleware that records response time, payload size and status for every request and generates an HTML report with charts.",
-    tags: ["Node.js", "Express", "Chart.js"],
-    extra: { pill: "2,500+ npm downloads", href: "https://www.npmjs.com/package/metricboard" },
-  },
 ];
+
+// MetricBoard gets a wider card with a slideshow of its reports.
+export const metricboard = {
+  repo: "metricboard",
+  name: "MetricBoard",
+  pill: "2,500+ npm downloads",
+  built: "Express middleware that records response time, payload size and status for every request and generates an HTML report with charts.",
+  points: [
+    "One line of middleware, no dashboard service to run",
+    "A report per microservice and per endpoint",
+    "Slowest, fastest and median response times at a glance",
+  ],
+  tags: ["Node.js", "Express", "Chart.js"],
+  npm: "https://www.npmjs.com/package/metricboard",
+  article:
+    "https://medium.com/@sanchit0496/how-to-enable-logging-and-visualize-api-metrics-in-node-js-and-express-js-metricboard-fde8f695ffcf",
+  // Shown as a slideshow, in this order. The files live in public/.
+  screenshots: [
+    {
+      src: "/metricboard-1.webp",
+      alt: "MetricBoard report for one endpoint: pie charts of request methods and status codes above a table of response times",
+      caption: "Endpoint report: methods, status codes and response times",
+    },
+    {
+      src: "/metricboard-2.webp",
+      alt: "MetricBoard line chart of total requests per hour over one day, with a date picker",
+      caption: "Requests per hour, for any date",
+    },
+    {
+      src: "/metricboard-3.webp",
+      alt: "MetricBoard list of logged API calls with their status, response time and payload, and filters for status code and method",
+      caption: "Every call logged, filterable by status or method",
+    },
+  ],
+};
 
 export const writing = {
   // The two that started the repositories above.
@@ -301,7 +328,7 @@ export const mentorship = {
     {
       quote:
         "Sanchit actually gave me valuable insights, his feedback was to the point and sharp. He pointed out things, which I would have never checked. I was skeptical at first, but I'm glad I took this session. It was genuinely worth it.",
-      who: "Topmate review",
+      who: "Mentorship review",
       context: "June 2025",
     },
     {
@@ -345,7 +372,7 @@ export const mentorship = {
 
 export const ebook = {
   title: "Bravo React JS Machine Coding",
-  badge: "Best seller on Topmate",
+  badge: "Best seller",
   description:
     "A practical guide to React machine coding rounds. It works through 30 scenario-based problems modelled on real interviews, each with complete code and an explanation of the decisions behind it.",
   inside: [
@@ -522,7 +549,7 @@ export const challenges = [
     category: "Government Hackathon",
     issuer: "Government of Rajasthan",
     detail:
-      "Selected as a finalist in a 36-hour innovation challenge organized by the Government of Rajasthan. Developed a tourism-focused web platform, working under strict time constraints to build a technology-driven solution.",
+      "Reached the final round of Rajasthan Hackathon 4.0, organized by the Government of Rajasthan. Developed a tourism website in a 36-hour innovation challenge.",
   },
   {
     name: "Google India Challenge Scholarship",
@@ -532,7 +559,7 @@ export const challenges = [
     category: "Scholarship & Recognition",
     issuer: "Google",
     detail:
-      "Awarded the Google India Challenge Scholarship to pursue Udacity's Front-End Web Developer Nanodegree. Advanced to Phase 2 and ranked among the top 350 performers from an initial cohort of over 10,000 scholarship recipients.",
+      "Received the Google India Challenge Scholarship to pursue Udacity's Front-End Web Developer Nanodegree. Advanced to Phase 2 among the top 350 performers from 10,000+ participants.",
     link: "https://www.linkedin.com/feed/update/urn:li:activity:6367047212165365761/",
   },
   {
@@ -544,7 +571,7 @@ export const challenges = [
     issuer: "CII, DST & AICTE",
     project: "Multipurpose Smart Electronic Accessory",
     detail:
-      "Selected among the top 25 innovators in a national innovation initiative organized by CII, in partnership with the Department of Science & Technology and AICTE. Presented a working prototype before an expert jury, demonstrating its technical implementation and practical applications.",
+      "Selected among the top 25 innovators in a national innovation challenge organized by CII, DST and AICTE. Presented a working prototype before an expert jury.",
   },
   {
     name: "3M-CII Young Innovators Challenge",
@@ -555,8 +582,6 @@ export const challenges = [
     issuer: "3M India & CII",
     project: "EcoAlly – The Green Irrigation System",
     detail:
-      "Recognized as a semi-finalist in the Young Innovators Challenge organized by 3M India in partnership with CII. Presented EcoAlly, an innovative irrigation concept focused on sustainable water management and smarter irrigation practices.",
+      "Reached the semi-finals of the 3M-CII Young Innovators Challenge with EcoAlly, an irrigation concept focused on sustainable water management.",
   },
 ];
-
-

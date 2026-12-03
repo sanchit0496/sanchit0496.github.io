@@ -19,7 +19,7 @@ const contacts: { label: string; hint: string; href: string; Icon: IconType }[] 
   },
   {
     label: "Topmate",
-    hint: "Book a session on Topmate",
+    hint: "Book a session",
     href: links.topmate,
     Icon: FiCalendar,
   },

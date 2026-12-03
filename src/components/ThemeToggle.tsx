@@ -11,7 +11,6 @@ import { FiMoon, FiSun } from "react-icons/fi";
  * shows is decided by CSS from that attribute, so this button needs no state.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
-    console.log('called')
   const toggle = () => {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
