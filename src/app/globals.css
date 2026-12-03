@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
+/*
+ * Colour tokens. The theme is chosen by <html data-theme="light|dark">, set
+ * before first paint by the script in layout.tsx and changed by ThemeToggle.
+ * "panel" is the dark band used for the footer and featured article cards;
+ * it stays dark in both themes.
+ */
 :root {
+  color-scheme: light;
   --paper: #f2f4f8;
   --surface: #ffffff;
   --ink: #131c33;
@@ -8,11 +15,27 @@
   --line: #d3d9e6;
   --cobalt: #2444d6;
   --amber: #e89c00;
-  --before: #b9c1d3;
+  --panel: #131c33;
+  --panel-fg: #f2f4f8;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1629;
+  --surface: #172039;
+  --ink: #edf0f7;
+  --muted: #9ba6bf;
+  --line: #2a3554;
+  --cobalt: #8ea2ff;
+  --amber: #ffb824;
+  --panel: #1b2644;
+  --panel-fg: #edf0f7;
+}
+
+/* Without JavaScript there is no data-theme, so follow the device setting. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --paper: #0f1629;
     --surface: #172039;
     --ink: #edf0f7;
@@ -20,9 +43,13 @@
     --line: #2a3554;
     --cobalt: #8ea2ff;
     --amber: #ffb824;
-    --before: #46527a;
+    --panel: #1b2644;
+    --panel-fg: #edf0f7;
   }
 }
+
+/* Lets components use Tailwind's dark: prefix, tied to the same attribute. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-paper: var(--paper);
@@ -32,7 +59,8 @@
   --color-line: var(--line);
   --color-cobalt: var(--cobalt);
   --color-amber: var(--amber);
-  --color-before: var(--before);
+  --color-panel: var(--panel);
+  --color-panel-fg: var(--panel-fg);
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 }

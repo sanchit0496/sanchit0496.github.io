@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { profile } from "@/data/profile";
 
 const nav = [
@@ -51,6 +52,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
+          <ThemeToggle />
           <a
             href={CV_PATH}
             download
@@ -60,15 +62,18 @@ export function Header() {
           </a>
         </div>
 
-        <button
-          type="button"
-          className="-mr-2 rounded-full border border-line px-4 py-1.5 text-[0.95rem] font-semibold lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
+        <div className="-mr-2 flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="rounded-full border border-line px-4 py-1.5 text-[0.95rem] font-semibold"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
 
       {open && (

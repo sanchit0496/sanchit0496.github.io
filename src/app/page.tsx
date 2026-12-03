@@ -102,7 +102,7 @@ export default function Home() {
                 <a
                 target="_blank"
                   href={post.href}
-                  className="group flex h-full flex-col justify-between rounded-2xl bg-ink p-6 text-paper sm:p-8"
+                  className="group flex h-full flex-col justify-between rounded-2xl bg-panel p-6 text-panel-fg sm:p-8"
                 >
                   <p className="text-sm font-semibold text-amber">
                     Featured, {post.topic}

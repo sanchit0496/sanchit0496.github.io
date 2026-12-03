@@ -52,6 +52,13 @@ export const metadata: Metadata = {
   },
 };
 
+/*
+ * Runs before the page paints, so the right theme is there from the first
+ * frame: the visitor's saved choice if they made one, otherwise their device
+ * setting.
+ */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f2f4f8" },
@@ -68,7 +75,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${display.variable} ${sans.variable} antialiased`}
+      // The theme script below changes data-theme before React loads.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );
