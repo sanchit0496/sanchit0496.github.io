@@ -585,3 +585,14 @@ export const challenges = [
       "Reached the semi-finals of the 3M-CII Young Innovators Challenge with EcoAlly, an irrigation concept focused on sustainable water management.",
   },
 ];
+
+export const about = {
+  label: "About",
+  heading: "A bit about me",
+  photo: "/test.jpeg", 
+  photoAlt: "Sanchit",
+   paragraphs: [
+    "Curiosity about technology has taken me well beyond writing code. I build software, experiment with AI, write technical articles, contribute to open source and mentor fellow developers, and I enjoy the learning, building and sharing that come with all of it.",
+    "For me, technology is about solving problems and helping other people grow.",
+  ],
+};
