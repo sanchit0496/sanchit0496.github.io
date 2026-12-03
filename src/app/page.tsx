@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { FeaturedGrid } from "@/components/FeaturedCard";
 import { Header } from "@/components/Header";
@@ -40,6 +41,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
+        <About />
 
         <Section id="projects" title="Open Source & Projects" lead={leads.projects}>
           <SubHeading>Featured Work</SubHeading>
@@ -218,7 +220,7 @@ export default function Home() {
               className="inline-block rounded-full bg-ink px-6 py-3 font-semibold text-paper hover:bg-cobalt"
               target="_blank"
             >
-              Book a session on Topmate
+              Book a session
             </a>
           </p>
         </Section>
@@ -267,7 +269,7 @@ export default function Home() {
                   className="inline-block rounded-full bg-cobalt px-6 py-3 font-semibold text-paper hover:bg-ink"
                   target="_blank"
                 >
-                  View the book on Topmate
+                  View the book
                 </a>
               </p>
             </div>
