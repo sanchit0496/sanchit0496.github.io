@@ -153,5 +153,36 @@ function useActiveSection() {
     };
   }, []);
 
-  return footer ?? active;
+  const current = footer ?? active;
+
+  // Underline the heading of the section being read, in the same blue as the
+  // header link. The styles are set here directly, so no CSS file is involved.
+  //
+  // First, give every section heading an invisible underline, so that turning
+  // it blue later can fade in and out.
+  useEffect(() => {
+    document
+      .querySelectorAll<HTMLElement>("main section[id] h2, footer[id] h2")
+      .forEach((heading) => {
+        heading.style.textDecorationLine = "underline";
+        heading.style.textDecorationColor = "transparent";
+        heading.style.textDecorationThickness = "0.07em";
+        heading.style.textUnderlineOffset = "0.14em";
+        heading.style.transition = "text-decoration-color 20ms ease";
+      });
+  }, []);
+
+  // Then colour the current one.
+  useEffect(() => {
+    const heading = current
+      ? document.getElementById(current)?.querySelector<HTMLElement>("h2")
+      : null;
+    if (!heading) return;
+    heading.style.textDecorationColor = "var(--cobalt)";
+    return () => {
+      heading.style.textDecorationColor = "transparent";
+    };
+  }, [current]);
+
+  return current;
 }

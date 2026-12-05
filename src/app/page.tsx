@@ -31,7 +31,7 @@ import {
 } from "@/data/profile";
 
 // Put the cover in public/ with this exact name.
-import bookCover from "../../public/book-image.png";
+import bookCover from "../../public/book-image.webp";
 
 const repoUrl = (repo: string) => `${links.github}/${repo}`;
 

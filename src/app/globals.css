@@ -181,6 +181,23 @@ body {
   }
 }
 
+/*
+ * The heading of the section being read gets the same blue underline as its
+ * link in the header. Header.tsx sets data-current on that section.
+ */
+section[id] h2,
+footer[id] h2 {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color 300ms ease;
+}
+section[data-current] h2,
+footer[data-current] h2 {
+  text-decoration-color: var(--cobalt);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
