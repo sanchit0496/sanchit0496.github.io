@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { links, profile } from "@/data/profile";
+import { about, ebook, links, profile } from "@/data/profile";
 
 /*
  * Fonts are loaded through next/font, which does two things for page speed:
@@ -26,14 +26,16 @@ const sans = localFont({
 const description =
   "Sanchit is a Senior Software Engineer with 7+ years of experience building scalable software solutions across full-stack engineering and AI. Explore his technical writing, open-source work, engineering projects, and developer mentorship.";
 
+const siteTitle = `${profile.name} – Senior Full Stack AI Engineer`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   // Tells search engines this is the one true address of the page.
   alternates: { canonical: "/" },
-  title: `${profile.name} – Senior Full Stack AI Engineer`,
+  title: siteTitle,
   description,
   openGraph: {
-    title: `${profile.name} – Senior Full Stack AI Engineer`,
+    title: siteTitle,
     description,
     url: profile.siteUrl,
     type: "website",
@@ -42,13 +44,13 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Sanchit – Senior Full Stack AI Engineer",
+        alt: siteTitle,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} – Senior Full Stack AI Engineer`,
+    title: siteTitle,
     description,
     images: ["/og-image.jpg"],
   },
@@ -66,7 +68,7 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${profile.siteUrl}/#website`,
       url: `${profile.siteUrl}/`,
-      name: `${profile.name} – Senior Full Stack AI Engineer`,
+      name: siteTitle,
       description,
       inLanguage: "en",
     },
@@ -81,8 +83,9 @@ const structuredData = {
       "@type": "Person",
       "@id": `${profile.siteUrl}/#person`,
       name: profile.name,
+      alternateName: [profile.handle, ...profile.otherNames],
       url: `${profile.siteUrl}/`,
-      image: `${profile.siteUrl}/og-image.jpg`,
+      image: `${profile.siteUrl}${about.photo}`,
       jobTitle: "Senior Full Stack AI Engineer",
       description,
       worksFor: { "@type": "Organization", name: "Optum" },
@@ -104,6 +107,16 @@ const structuredData = {
         links.topmate,
         links.unacademy,
       ],
+    },
+    {
+      "@type": "Book",
+      "@id": `${profile.siteUrl}/#book`,
+      name: ebook.title,
+      description: ebook.description,
+      author: { "@id": `${profile.siteUrl}/#person` },
+      bookFormat: "https://schema.org/EBook",
+      inLanguage: "en",
+      url: links.ebook,
     },
   ],
 };

@@ -3,6 +3,8 @@
 
 export const profile = {
   name: "Sanchit",
+  handle: "sanchit0496",
+  otherNames: ["Sanchit Raj"],
   positioning: "Senior Software Engineer, Full Stack and AI Engineering",
   email: "sanchit0496@gmail.com",
   siteUrl: "https://sanchit0496.github.io",
@@ -589,10 +591,11 @@ export const challenges = [
 export const about = {
   label: "About",
   heading: "A bit about me",
-  photo: "/test.jpeg", 
+  photo: "/sanchit.jpeg", 
   photoAlt: "Sanchit",
-   paragraphs: [
-    "Curiosity about technology has taken me well beyond writing code. I build software, experiment with AI, write technical articles, contribute to open source and mentor fellow developers, and I enjoy the learning, building and sharing that come with all of it.",
-    "For me, technology is about solving problems and helping other people grow.",
+  paragraphs: [
+    "Curiosity about technology has taken me well beyond writing code. I enjoy building things, experimenting with AI, solving challenging problems and sharing what I learn along the way.",
+
+    "Through technical writing, open-source contributions and mentorship, I get to learn from others while helping fellow developers grow. For me, engineering is as much about sharing knowledge and growing together as it is about building software.",
   ],
 };
