@@ -7,7 +7,7 @@ export const profile = {
   otherNames: ["Sanchit Raj"],
   positioning: "Senior Software Engineer, Full Stack and AI Engineering",
   email: "sanchit0496@gmail.com",
-  siteUrl: "https://sanchit0496.github.io",
+  siteUrl: "https://bysanchit.com",
   githubUser: "sanchit0496",
   headline: "I build software for a living and teach it for the love of it.",
   intro: "I'm a software engineer with 7+ years of experience in software development, architecture and Artificial Intelligence. Beyond building software, I share what I learn through technical writing, open-source contributions and mentorship."
