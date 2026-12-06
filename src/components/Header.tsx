@@ -68,7 +68,7 @@ export function Header() {
           <ThemeToggle />
           <button
             type="button"
-            className="rounded-full border border-line px-4 py-1.5 text-[0.95rem] font-semibold"
+            className="cursor-pointer rounded-full border border-line px-4 py-1.5 text-[0.95rem] font-semibold"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}

@@ -24,7 +24,7 @@ const sans = localFont({
 });
 
 const description =
-  "Sanchit is a Senior Software Engineer with 7+ years of experience building scalable software solutions across full-stack engineering and AI. Explore his technical writing, open-source work, engineering projects, and developer mentorship.";
+  "Sanchit is a Senior Full Stack AI Engineer with 7+ years of experience building scalable software solutions across full-stack engineering and AI. Explore his technical writing, open-source work, engineering projects, and developer mentorship.";
 
 const siteTitle = `${profile.name} – Senior Full Stack AI Engineer`;
 

@@ -5,12 +5,12 @@ export const profile = {
   name: "Sanchit",
   handle: "sanchit0496",
   otherNames: ["Sanchit Raj"],
-  positioning: "Senior Software Engineer, Full Stack and AI Engineering",
+  positioning: "Senior Full Stack AI Engineer",
   email: "sanchit0496@gmail.com",
   siteUrl: "https://bysanchit.com",
   githubUser: "sanchit0496",
   headline: "I build software for a living and teach it for the love of it.",
-  intro: "I'm a software engineer with 7+ years of experience in software development, architecture and Artificial Intelligence. Beyond building software, I share what I learn through technical writing, open-source contributions and mentorship."
+  intro: "I'm a Senior Full Stack AI Engineer with 7+ years of experience in software development, architecture and Artificial Intelligence. Beyond building software, I share what I learn through technical writing, open-source contributions and mentorship."
 };
 
 export const links = {
@@ -80,6 +80,20 @@ export const featured = [
     ],
     stack: ["Node.js", "Express.js", "MCP SDK"],
     fullStack: ["Node.js", "Express.js", "MCP SDK", "Swagger", "Winston", "MySQL"],
+    // Shown as a slideshow in the details panel. The files live in public/.
+    // `dark: true` marks a dark screenshot, so its frame is dark as well.
+    screenshots: [
+      {
+        src: "/mcp1.webp",
+        alt: "MCP Inspector connected to the server over STDIO, listing its tools and showing a successful run of read_winston_logs",
+        caption: "MCP Inspector: the tools listed and a log read succeeding",
+      },
+      {
+        src: "/mcp2.webp",
+        alt: "Claude Desktop using the analyze_api_contract tool to describe the request and responses of the /orders route",
+        caption: "Claude Desktop reading the /orders API contract through the server",
+      },
+    ],
   },
   {
     repo: "vectordb-rag",
@@ -106,6 +120,25 @@ export const featured = [
     ],
     stack: ["Node.js", "Ollama", "Qdrant", "Docker"],
     fullStack: ["Node.js", "Ollama", "Qdrant", "nomic-embed-text", "llama3.1", "Docker"],
+    screenshots: [
+      {
+        src: "/vector1.webp",
+        alt: "Terminal output of the ingest command: five files parsed into nine chunks, embedded locally and saved to Qdrant",
+        caption: "Ingestion: five files parsed, chunked and embedded locally",
+        dark: true,
+      },
+      {
+        src: "/vector2.webp",
+        alt: "Qdrant dashboard showing the stored chunks, each with its source file and a 768-dimension vector",
+        caption: "The chunks stored in Qdrant as 768-dimension vectors",
+      },
+      {
+        src: "/vector3.webp",
+        alt: "Terminal output of the ask command: an answer listing five frameworks, followed by the files it was drawn from",
+        caption: "A question answered from the documents, with its references",
+        dark: true,
+      },
+    ],
   },
   {
     repo: "ai-multi-agent-documentation-writer",
@@ -132,6 +165,26 @@ export const featured = [
     ],
     stack: ["Node.js", "LangGraph", "LangChain", "Gemini"],
     fullStack: ["Node.js", "LangGraph", "LangChain", "Google Gemini", "Zod"],
+    screenshots: [
+      {
+        src: "/aiwriter1.webp",
+        alt: "Terminal log of one full run: planner, researcher, outliner, writer, reviewer, supervisor, SEO and exporter phases, with a review score of 96",
+        caption: "One full run: every agent's phase, a review score of 96, then export",
+        dark: true,
+      },
+      {
+        src: "/aiwriter3.webp",
+        alt: "The exported article open as a Markdown file, with its title, introduction and a pipeline diagram",
+        caption: "The exported article, in Markdown",
+        dark: true,
+      },
+      {
+        src: "/aiwriter2.webp",
+        alt: "The exported SEO file: title, meta description, slug, keywords and tags as JSON",
+        caption: "The SEO metadata exported alongside it",
+        dark: true,
+      },
+    ],
   },
 ];
 

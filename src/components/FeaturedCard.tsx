@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Screenshots, type Screenshot } from "@/components/Screenshots";
 import { BrandLink, Tags } from "@/components/Section";
 
 export type FeaturedProject = {
@@ -15,12 +16,14 @@ export type FeaturedProject = {
   decisions: string[];
   stack: string[];
   fullStack: string[];
+  /** Optional. Shown as a slideshow in the details panel. */
+  screenshots?: Screenshot[];
 };
 
 /**
  * Three compact project cards and one shared details panel.
  *
- * Clicking Details on a card opens the panel for that project; only one is
+ * Clicking Know more on a card opens the panel for that project; only one is
  * open at a time. On desktop the panel spans the full width under the row.
  * On tablet and mobile, where the cards stack, it opens directly under the
  * card that was clicked, so the visitor never has to scroll to find it.
@@ -40,6 +43,7 @@ export function FeaturedGrid({
       {projects.map((project) => {
         const open = openRepo === project.repo;
         const href = `${githubUrl}/${project.repo}`;
+        const shots = project.screenshots ?? [];
         return (
           // `contents` keeps card and panel as direct grid items while they stay adjacent in the DOM.
           <div key={project.repo} className="contents">
@@ -82,13 +86,13 @@ export function FeaturedGrid({
                   aria-expanded={open}
                   aria-controls={open ? panelId : undefined}
                   onClick={() => setOpenRepo(open ? null : project.repo)}
-                  className={`rounded-full border px-4 py-1.5 text-[0.95rem] font-semibold ${
+                  className={`cursor-pointer rounded-full border px-4 py-1.5 text-[0.95rem] font-semibold ${
                     open
                       ? "border-cobalt bg-cobalt text-paper"
                       : "border-ink hover:border-cobalt hover:text-cobalt"
                   }`}
                 >
-                  Details
+                  {open ? "Show less" : "Know more"}
                   <span aria-hidden className="ml-1.5">
                     {open ? "−" : "+"}
                   </span>
@@ -115,57 +119,88 @@ export function FeaturedGrid({
                     type="button"
                     onClick={() => setOpenRepo(null)}
                     aria-label="Close details"
-                    className="-mr-2 -mt-1 rounded-full px-3 py-1 text-2xl leading-none text-muted hover:text-ink"
+                    className="-mr-2 -mt-1 cursor-pointer rounded-full px-3 py-1 text-2xl leading-none text-muted hover:text-ink"
                   >
                     ×
                   </button>
                 </div>
 
-                <div className="mt-6 grid gap-x-8 gap-y-7 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.15fr_1.35fr] lg:gap-x-0 lg:divide-x lg:divide-line">
-                  <div className="lg:pr-7">
-                    <p className="font-semibold">The problem</p>
-                    <p className="mt-2 text-[0.975rem] text-muted">
-                      {project.problem}
-                    </p>
-                  </div>
-                  <div className="lg:px-7">
-                    <p className="font-semibold">What I built</p>
-                    <p className="mt-2 text-[0.975rem] text-muted">
-                      {project.built}
-                    </p>
-                  </div>
-                  <div className="lg:px-7">
-                    <p className="font-semibold">How it works</p>
-                    <ol className="mt-2">
-                      {project.steps.map((step, i) => (
-                        <li key={step.name}>
-                          {i > 0 && (
-                            <p
-                              aria-hidden
-                              className="py-0.5 text-center text-sm leading-none text-muted"
-                            >
-                              ↓
-                            </p>
-                          )}
-                          <p className="rounded-md border border-line bg-paper px-3 py-1.5 text-center text-[0.875rem]">
-                            <span className="font-semibold">{step.name}</span>{" "}
-                            <span className="text-muted">({step.note})</span>
-                          </p>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                  <div className="lg:pl-7">
-                    <p className="font-semibold">Technical decisions</p>
-                    <ul className="mt-2 list-disc space-y-2 pl-5 text-[0.975rem] text-muted marker:text-cobalt">
-                      {project.decisions.map((d) => (
-                        <li key={d}>{d}</li>
-                      ))}
-                    </ul>
+                {/* Screenshots beside the story. Without screenshots the story takes the full width. */}
+                <div
+                  className={`mt-6 grid gap-x-10 gap-y-7 ${
+                    shots.length > 0
+                      ? "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+                      : ""
+                  }`}
+                >
+                  {shots.length > 0 && (
+                    <div className="self-start overflow-hidden rounded-xl border border-line">
+                      <Screenshots
+                        items={shots}
+                        label={`${project.name} screenshots`}
+                      />
+                    </div>
+                  )}
+
+                  <div
+                    className={
+                      shots.length > 0
+                        ? "space-y-6"
+                        : "grid gap-x-10 gap-y-6 md:grid-cols-3"
+                    }
+                  >
+                    <div>
+                      <p className="font-semibold">The problem</p>
+                      <p className="mt-2 text-[0.975rem] text-muted">
+                        {project.problem}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-semibold">What I built</p>
+                      <p className="mt-2 text-[0.975rem] text-muted">
+                        {project.built}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-semibold">Technical decisions</p>
+                      <ul className="mt-2 list-disc space-y-2 pl-5 text-[0.975rem] text-muted marker:text-cobalt">
+                        {project.decisions.map((d) => (
+                          <li key={d}>{d}</li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-line pt-5">
+                {/* One row of steps on wider screens, a column with down arrows on phones. */}
+                <div className="mt-7 border-t border-line pt-6">
+                  <p className="font-semibold">How it works</p>
+                  <ol className="mt-3 sm:flex sm:items-stretch">
+                    {project.steps.map((step, i) => (
+                      <li key={step.name} className="sm:flex sm:flex-1 sm:items-stretch">
+                        {i > 0 && (
+                          <p
+                            aria-hidden
+                            className="py-0.5 text-center text-sm leading-none text-muted sm:flex sm:items-center sm:px-2 sm:py-0"
+                          >
+                            <span className="sm:hidden">↓</span>
+                            <span className="hidden sm:inline">→</span>
+                          </p>
+                        )}
+                        <p className="rounded-md border border-line bg-paper px-3 py-1.5 text-center text-[0.875rem] sm:flex sm:flex-1 sm:flex-col sm:justify-center sm:py-2.5">
+                          <span className="font-semibold">{step.name}</span>{" "}
+                          <span className="text-muted sm:text-[0.8125rem]">
+                            <span className="sm:hidden">(</span>
+                            {step.note}
+                            <span className="sm:hidden">)</span>
+                          </span>
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-line pt-5">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <p className="font-semibold">Tech stack</p>
                     <Tags items={project.fullStack} />

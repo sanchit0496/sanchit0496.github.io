@@ -21,30 +21,30 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0f1629;
-  --surface: #172039;
-  --ink: #edf0f7;
-  --muted: #9ba6bf;
-  --line: #2a3554;
-  --cobalt: #8ea2ff;
-  --amber: #ffb824;
-  --panel: #1b2644;
-  --panel-fg: #edf0f7;
+  --paper: #161718;
+  --surface: #1f2022;
+  --ink: #ececea;
+  --muted: #a4a6a9;
+  --line: #333538;
+  --cobalt: #93a7ff;
+  --amber: #f2b441;
+  --panel: #232527;
+  --panel-fg: #ececea;
 }
 
 /* Without JavaScript there is no data-theme, so follow the device setting. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --paper: #0f1629;
-    --surface: #172039;
-    --ink: #edf0f7;
-    --muted: #9ba6bf;
-    --line: #2a3554;
-    --cobalt: #8ea2ff;
-    --amber: #ffb824;
-    --panel: #1b2644;
-    --panel-fg: #edf0f7;
+    --paper: #161718;
+    --surface: #1f2022;
+    --ink: #ececea;
+    --muted: #a4a6a9;
+    --line: #333538;
+    --cobalt: #93a7ff;
+    --amber: #f2b441;
+    --panel: #232527;
+    --panel-fg: #ececea;
   }
 }
 
@@ -76,6 +76,12 @@ body {
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.6;
+}
+
+/* Tailwind v4 leaves buttons with the default arrow; show the hand, as links do. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
 }
 
 ::selection {

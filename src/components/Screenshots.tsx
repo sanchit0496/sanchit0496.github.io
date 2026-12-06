@@ -3,7 +3,13 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export type Screenshot = { src: string; alt: string; caption: string };
+export type Screenshot = {
+  src: string;
+  alt: string;
+  caption: string;
+  /** Set for a dark screenshot (a terminal, an editor), so its frame is dark too. */
+  dark?: boolean;
+};
 
 const INTERVAL_MS = 5000;
 
@@ -13,7 +19,9 @@ const INTERVAL_MS = 5000;
  * screens, and stays still for visitors who ask for reduced motion.
  *
  * Every slide sits in the same fixed-shape frame, so screenshots of
- * different sizes never make the card jump.
+ * different sizes never make the card jump. Clicking a screenshot opens the
+ * full-size image in a new tab, because terminal output is too small to read
+ * at this size.
  */
 export function Screenshots({ items, label }: { items: Screenshot[]; label: string }) {
   const [index, setIndex] = useState(0);
@@ -52,7 +60,7 @@ export function Screenshots({ items, label }: { items: Screenshot[]; label: stri
         if (Math.abs(moved) > 40) go(moved < 0 ? 1 : -1);
       }}
     >
-      {/* The screenshots are white pages, so the frame stays white in both themes. */}
+      {/* Each slide brings its own backdrop: white for light pages, near-black for terminals. */}
       <div className="relative aspect-[16/10] w-full grow bg-white">
         {items.map((shot, i) => (
           <Image
@@ -63,10 +71,18 @@ export function Screenshots({ items, label }: { items: Screenshot[]; label: stri
             sizes="(min-width: 1024px) 600px, 100vw"
             aria-hidden={i !== index}
             className={`object-contain p-4 transition-opacity duration-500 motion-reduce:transition-none sm:p-5 ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
+              shot.dark ? "bg-[#181a1c]" : "bg-white"
+            } ${i === index ? "opacity-100" : "opacity-0"}`}
           />
         ))}
+        <a
+          href={items[index].src}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open screenshot ${index + 1} of ${items.length} at full size`}
+          title="Open at full size"
+          className="absolute inset-0 cursor-zoom-in"
+        />
       </div>
 
       <div className="flex items-center justify-between gap-4 border-t border-line bg-surface px-5 py-3">
@@ -84,14 +100,14 @@ export function Screenshots({ items, label }: { items: Screenshot[]; label: stri
           <button
             type="button"
             onClick={() => go(-1)}
-            className="rounded-full border border-line px-3.5 py-1 text-sm font-semibold hover:border-ink"
+            className="cursor-pointer rounded-full border border-line px-3.5 py-1 text-sm font-semibold hover:border-ink"
           >
             Previous
           </button>
           <button
             type="button"
             onClick={() => go(1)}
-            className="rounded-full border border-line px-3.5 py-1 text-sm font-semibold hover:border-ink"
+            className="cursor-pointer rounded-full border border-line px-3.5 py-1 text-sm font-semibold hover:border-ink"
           >
             Next
           </button>
