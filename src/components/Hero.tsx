@@ -21,9 +21,9 @@ export function Hero() {
       >
         Hi, I&rsquo;m {profile.name}
       </p>
-      <p className="rise mt-1 text-muted" style={step(1)}>
+      {/* <p className="rise mt-1 text-muted" style={step(1)}>
         {profile.positioning}
-      </p>
+      </p> */}
 
       <h1
         aria-label={profile.headline}
