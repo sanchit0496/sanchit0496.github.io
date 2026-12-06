@@ -91,7 +91,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
                 aria-label={`Show testimonial ${i + 1} of ${items.length}`}
                 aria-current={i === index}
                 onClick={() => setIndex(i)}
-                className="group flex h-6 min-w-6 items-center justify-center px-1"
+                className="group flex cursor-pointer h-6 min-w-6 items-center justify-center px-1"
               >
                 <span
                   className={`block h-2.5 rounded-full transition-all ${
@@ -107,14 +107,14 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
             <button
               type="button"
               onClick={() => go(-1)}
-              className="rounded-full border border-line px-4 py-1.5 text-sm font-semibold hover:border-ink"
+              className="cursor-pointer rounded-full border border-line px-4 py-1.5 text-sm font-semibold hover:border-ink"
             >
               Previous
             </button>
             <button
               type="button"
               onClick={() => go(1)}
-              className="rounded-full border border-line px-4 py-1.5 text-sm font-semibold hover:border-ink"
+              className="cursor-pointer rounded-full border border-line px-4 py-1.5 text-sm font-semibold hover:border-ink"
             >
               Next
             </button>

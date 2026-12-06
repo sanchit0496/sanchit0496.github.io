@@ -78,6 +78,12 @@ body {
   line-height: 1.6;
 }
 
+/* Tailwind v4 leaves buttons with the default arrow; show the hand, as links do. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
 ::selection {
   background: var(--amber);
   color: #131c33;

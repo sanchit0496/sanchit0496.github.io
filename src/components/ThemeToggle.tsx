@@ -28,7 +28,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label="Switch between light and dark theme"
       title="Switch theme"
-      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink hover:border-ink ${className}`}
+      className={`inline-flex cursor-pointer h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink hover:border-ink ${className}`}
     >
       {/* In light mode offer the moon; in dark mode offer the sun. */}
       <FiMoon aria-hidden className="h-[1.05rem] w-[1.05rem] dark:hidden" />
