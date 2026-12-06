@@ -404,6 +404,7 @@ export const ebook = {
 
 // Where I've worked. Titles and dates only, by choice.
 // Where I've worked, and the awards I received there. No project details, by choice.
+
 export const work = [
   {
     company: "Optum, UnitedHealth Group",
@@ -424,8 +425,8 @@ export const work = [
       { name: "Evangelist", when: "H2 2022" },
     ],
   },
-  {
-    company: "Infostretch (Apexon)",
+  { 
+    company: "Infostretch (Apexon)", 
     title: "Software Engineer",
     team: null,
     period: "2021 to 2022",
@@ -451,18 +452,35 @@ export const work = [
 // Taken from the Technical Skills section of the CV, as written.
 export const skills = [
   {
-    group: "Languages",
-    items: ["JavaScript (ES6+)", "TypeScript", "PHP", "SQL", "HTML5", "CSS3"],
+    group: "AI Engineering",
+    items: [
+      "Generative AI",
+      "Large Language Models (LLMs)",
+      "Retrieval-Augmented Generation (RAG)",
+      "Agentic AI",
+      "Model Context Protocol (MCP)",
+      "LangChain",
+      "LangGraph",
+      "Prompt Engineering",
+      "Embeddings",
+      "Vector & Semantic Search",
+      "Qdrant",
+      "Ollama",
+      "OpenAI API",
+      "Google Gemini",
+    ],
   },
   {
-    group: "Core Computer Science",
+    group: "Backend",
     items: [
-      "Data Structures & Algorithms (DSA)",
-      "Problem Solving",
-      "Object-Oriented Programming (OOP)",
-      "Design Patterns",
-      "System Design",
-      "Software Architecture",
+      "Node.js",
+      "Express.js",
+      "REST API Design",
+      "GraphQL",
+      "Microservices",
+      "Distributed Systems",
+      "JWT Authentication",
+      "Swagger / OpenAPI",
     ],
   },
   {
@@ -472,42 +490,26 @@ export const skills = [
       "Next.js",
       "React Native",
       "Tailwind CSS",
-      "Jest",
-      "React Testing Library (RTL)",
+      "HTML5",
+      "CSS3",
     ],
   },
   {
-    group: "Backend & Databases",
-    items: [
-      "Node.js",
-      "Express.js",
-      "REST API Design",
-      "GraphQL",
-      "Microservices",
-      "Distributed Systems",
-      "MySQL",
-      "MongoDB",
-      "Redis",
-      "Qdrant",
-    ],
+    group: "Languages",
+    items: ["JavaScript (ES6+)", "TypeScript", "SQL", "PHP"],
   },
   {
-    group: "AI / GenAI",
+    group: "Databases",
+    items: ["MySQL", "MongoDB", "Redis", "Vector Databases"],
+  },
+  {
+    group: "Architecture",
     items: [
-      "Generative AI",
-      "Large Language Models (LLMs)",
-      "Retrieval-Augmented Generation (RAG)",
-      "Agentic AI",
-      "LangChain",
-      "LangGraph",
-      "AI Agents",
-      "Prompt Engineering",
-      "Embeddings",
-      "Vector Search",
-      "Semantic Search",
-      "Ollama",
-      "OpenAI",
-      "Google Gemini",
+      "System Design",
+      "Software Architecture",
+      "Design Patterns",
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming (OOP)",
     ],
   },
   {
@@ -521,25 +523,22 @@ export const skills = [
       "GitLab CI",
       "Jenkins",
       "SonarQube",
-      "Git",
     ],
   },
   {
-    group: "Platforms & Tools",
+    group: "Testing & Tools",
     items: [
+      "Jest",
+      "React Testing Library",
+      "Postman",
       "Firebase",
       "Supabase",
-      "Google APIs",
-      "Swagger",
-      "Postman",
-      "Agile",
-      "Scrum",
-      "SDLC",
-      "JIRA",
+      "Git",
+      "Jira",
       "Figma",
     ],
   },
-];
+]; 
 
 
 export const challenges = [
