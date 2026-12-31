@@ -25,7 +25,7 @@ export const links = {
 
 // The four numbers under the hero. Each one jumps to its section.
 export const facts = [
-  { figure: "33.4K+", label: "LinkedIn followers", href: "https://www.linkedin.com/in/sanchit0496/" },
+  { figure: "33.5K+", label: "LinkedIn followers", href: "https://www.linkedin.com/in/sanchit0496/" },
   { figure: "1.1M+", label: "Article views", href: "#writing" },
   { figure: "1,300+", label: "GitHub stars", href: "#projects" },
   { figure: "330+", label: "Mentorship sessions", href: "#mentorship" },
